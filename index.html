@@ -204,6 +204,11 @@ a{color:inherit}
 .capitulo--bar .item__desc,.capitulo--bar .grupo__intro{color:rgba(238,229,211,.62)}
 .capitulo--bar .item__precio,.capitulo--bar .item__opciones{color:var(--oro)}
 .capitulo--bar .item__puntos{background-image:radial-gradient(circle,rgba(217,174,108,.45) 1px,transparent 1.3px)}
+.capitulo--bar .sabor{background:rgba(238,229,211,.06);border-color:rgba(217,174,108,.4);color:var(--arena)}
+.capitulo--bar .grupo__precio{color:var(--oro)}
+.capitulo--bar .grupo__precio small{color:rgba(238,229,211,.6)}
+.capitulo--bar .item--firma{background:rgba(238,229,211,.06);box-shadow:inset 0 0 0 1px rgba(217,174,108,.35)}
+.capitulo--bar .firma__nota{color:#E8857F}
 .luna{width:70px;height:70px;color:var(--oro);opacity:.8;margin-left:auto;align-self:flex-start;flex:none}
 
 /* vacío de búsqueda */
@@ -502,7 +507,7 @@ function grupoHTML(g, tono){
 document.getElementById("arcoPortada").innerHTML = foto("local","local","Letrero de neón de Café Andino") + rama("arco__rama");
 const carta = document.getElementById("carta"), secciones = document.getElementById("secciones");
 carta.innerHTML = Object.entries(D).map(([id,c])=>`
-  <section class="capitulo${c.noche?" capitulo--bar":""}" id="${id}" aria-labelledby="h-${id}">
+  <section class="capitulo capitulo--bar" id="${id}" aria-labelledby="h-${id}">
     ${ornamento}
     <div class="apertura">${DIBUJOS[c.dibujo]}
       <div><h2 id="h-${id}">${esc(c.titulo)}</h2><p>${esc(c.sub)}</p>${c.nota?`<span class="apertura__nota">${esc(c.nota)}</span>`:""}</div>
