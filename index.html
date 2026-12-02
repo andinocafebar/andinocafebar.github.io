@@ -453,15 +453,15 @@ const D = {
       {t:"Cervezas", items:[
         ["Sol",5000],["Coronita",5000],["Estrella Galicia",10000],["Modelo",10000],["Peroni",12000],["Smirnoff",12000]
       ]},
-      {t:"Licores", intro:"Por botella. Pregunta los precios en la barra.", items:[
-        ["Aguardiente 1.000 ml",null],
-        ["Aguardiente 750 ml",null],
-        ["Ron Caldas 750 ml",null],
-        ["Smirnoff",null],
-        ["Buchanan's 750 ml",null],
-        ["Buchanan's Master",null],
-        ["Don Julio",null],
-        ["Don Julio 70",null]
+      {t:"Licores", intro:"Precios por botella.", items:[
+        ["Aguardiente 1.000 ml",150000],
+        ["Aguardiente 750 ml",100000],
+        ["Ron Caldas 750 ml",100000],
+        ["Smirnoff",100000],
+        ["Buchanan's 750 ml",250000],
+        ["Buchanan's Master",300000],
+        ["Don Julio",280000],
+        ["Don Julio 70",500000]
       ]}
     ]}
 };
@@ -500,7 +500,7 @@ const FAV = {
   frios:[["Nevado de arequipe",13000,"nevado"],["Malteada de frutos rojos",12000,"malteada"],["Limonada de hierbabuena",7000,"limonada"]],
   comer:[["Sándwich Supremo",25000,"sandwich-supremo"],["Sándwich Árabe",28000,"sandwich-arabe"],["Empanadas",4000,"empanadas"]],
   dulces:[["Fresas con chantilly",10000,"fresas"],["Brownie con helado",10000,"brownie"],["Ensalada de frutas especial",15000,"frutas"]],
-  bar:[["Micheladas","Desde $6.000","michelada"],["Cervezas","Desde $5.000","cervezas"],["Licores","Por botella","licores"]]
+  bar:[["Micheladas","Desde $6.000","michelada"],["Cervezas","Desde $5.000","cervezas"],["Licores","Desde $100.000","licores"]]
 };
 
 const fmt = n => "$" + String(n).replace(/\B(?=(\d{3})+(?!\d))/g,".");
