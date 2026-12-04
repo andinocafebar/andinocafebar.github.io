@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Caja Andino">
+<meta name="theme-color" content="#1F3A2E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icono-180.png">
+<title>Caja · Andino café bar</title>
+<style>
+:root{
+  --pino:#1F3A2E;--pino2:#2A4A3B;--noche:#13261E;--arena:#F4EEE2;--crema:#EEE5D3;--papel:#FBF8F2;
+  --oro:#C9974F;--oro2:#D9AE6C;--tinta:#1C2A23;--gris:#6E7A73;--linea:#E3DACB;
+  --rojo:#B3262E;--verde:#2F7A4E;--azul:#2F6FA8;
+  --r:16px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overscroll-behavior:none}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;background:var(--arena);color:var(--tinta);
+  display:grid;grid-template-columns:96px 1fr;height:100dvh;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-font-smoothing:antialiased}
+input,select,textarea{font:inherit;color:inherit;-webkit-user-select:text;user-select:text}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+/* ---------- barra lateral ---------- */
+nav{background:var(--pino);color:var(--crema);display:flex;flex-direction:column;align-items:center;gap:6px;
+  padding:calc(env(safe-area-inset-top) + 14px) 8px calc(env(safe-area-inset-bottom) + 14px)}
+nav .marca{width:58px;height:58px;border-radius:16px;background:var(--noche);display:grid;place-items:center;margin-bottom:12px}
+nav .marca svg{width:40px}
+nav button{width:80px;padding:10px 4px 8px;border-radius:14px;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:12.5px;font-weight:600;color:rgba(238,229,211,.72)}
+nav button svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{background:rgba(238,229,211,.13);color:#fff}
+nav button.on svg{stroke:var(--oro2)}
+nav .esp{flex:1}
+/* ---------- contenido ---------- */
+main{overflow:hidden;display:flex;flex-direction:column;min-width:0}
+header{display:flex;align-items:center;gap:14px;padding:calc(env(safe-area-inset-top) + 16px) 24px 12px;border-bottom:1px solid var(--linea);background:var(--papel)}
+header h1{font-size:24px;margin:0;font-weight:700;letter-spacing:-.01em}
+header .sub{color:var(--gris);font-size:14px}
+header .der{margin-left:auto;display:flex;gap:10px;align-items:center}
+.estado{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px;background:#E6F0E8;color:var(--verde)}
+.estado.cerrada{background:#F6E5E3;color:var(--rojo)}
+.estado i{width:9px;height:9px;border-radius:50%;background:currentColor}
+.vista{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:20px 24px calc(env(safe-area-inset-bottom) + 28px)}
+/* ---------- botones ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:14px;font-weight:650;font-size:16px;background:var(--pino);color:#fff;transition:transform .08s}
+.btn:active{transform:scale(.97)}
+.btn.sec{background:#fff;color:var(--pino);box-shadow:inset 0 0 0 1.5px var(--linea)}
+.btn.oro{background:var(--oro);color:#fff}
+.btn.peligro{background:#fff;color:var(--rojo);box-shadow:inset 0 0 0 1.5px #EBC9C5}
+.btn.grande{min-height:60px;font-size:19px;border-radius:16px}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.btn.bloque{width:100%}
+.chip{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--linea);font-weight:600;font-size:15px}
+.chip.on{background:var(--pino);color:#fff;box-shadow:none}
+/* ---------- tarjetas ---------- */
+.tarj{background:var(--papel);border-radius:var(--r);box-shadow:0 1px 0 rgba(0,0,0,.03),inset 0 0 0 1px var(--linea);padding:18px}
+.tarj h3{margin:0 0 12px;font-size:17px}
+.grid-res{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-bottom:18px}
+.kpi .l{font-size:13px;color:var(--gris);font-weight:600}
+.kpi .v{font-size:27px;font-weight:750;margin-top:4px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kpi .n{font-size:13px;color:var(--gris);margin-top:2px}
+.vacio{color:var(--gris);text-align:center;padding:40px 10px;font-size:15px}
+/* ---------- mesas ---------- */
+.mesas{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.mesa{position:relative;aspect-ratio:1.15;border-radius:20px;background:var(--papel);box-shadow:inset 0 0 0 1.5px var(--linea);display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;padding:16px;text-align:left}
+.mesa .nom{font-size:20px;font-weight:750}
+.mesa .det{font-size:13px;color:var(--gris)}
+.mesa .tot{font-size:22px;font-weight:750;font-variant-numeric:tabular-nums}
+.mesa.ocupada{background:var(--pino);color:#fff;box-shadow:none}
+.mesa.ocupada .det{color:rgba(255,255,255,.7)}
+.mesa.ocupada .tot{color:var(--oro2)}
+.mesa .pt{position:absolute;top:16px;right:16px;width:12px;height:12px;border-radius:50%;background:#CFE0D3}
+.mesa.ocupada .pt{background:var(--oro2);box-shadow:0 0 0 5px rgba(217,174,108,.25)}
+.seccion-t{font-size:14px;font-weight:700;color:var(--gris);margin:22px 0 10px}
+.aviso{display:flex;align-items:center;gap:16px;padding:16px 18px;border-radius:var(--r);background:#FFF6E6;box-shadow:inset 0 0 0 1.5px #F0DDB8;margin-bottom:18px}
+.aviso p{margin:0;flex:1;font-size:15px}
+/* ---------- cuenta ---------- */
+.cuenta{display:grid;grid-template-columns:1fr 360px;height:100%;min-height:0}
+.cuenta .prod{overflow:auto;padding:16px 20px 30px;-webkit-overflow-scrolling:touch}
+.cuenta .ticket{background:var(--papel);border-left:1px solid var(--linea);display:flex;flex-direction:column;min-height:0}
+.cats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.buscar{width:100%;height:48px;border-radius:14px;border:0;box-shadow:inset 0 0 0 1.5px var(--linea);background:#fff;padding:0 16px;font-size:16px;margin-bottom:12px;outline:none}
+.grupo-t{font-size:13px;font-weight:700;color:var(--gris);margin:16px 0 8px}
+.prods{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.p{background:#fff;border-radius:14px;box-shadow:inset 0 0 0 1.5px var(--linea);padding:12px;min-height:78px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;gap:6px}
+.p:active{background:#F1EBDD}
+.p .n{font-size:15px;font-weight:600;line-height:1.2}
+.p .pr{font-size:14px;color:var(--oro);font-weight:700;font-variant-numeric:tabular-nums}
+.p.libre{box-shadow:inset 0 0 0 1.5px dashed var(--oro2);border:1.5px dashed var(--oro2);box-shadow:none}
+.ticket .cab{padding:16px 18px;border-bottom:1px solid var(--linea);display:flex;align-items:center;gap:10px}
+.ticket .cab b{font-size:20px}
+.ticket .lineas{flex:1;overflow:auto;padding:6px 0}
+.lin{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:10px 18px;border-bottom:1px solid #EFE8DA}
+.lin .n{font-weight:600;font-size:15px}
+.lin .g{font-size:12px;color:var(--gris)}
+.lin .s{font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.cant{display:flex;align-items:center;gap:4px;grid-column:1/-1;margin-top:4px}
+.cant button{width:36px;height:36px;border-radius:10px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--linea);font-size:20px;font-weight:600;line-height:1}
+.cant span{min-width:34px;text-align:center;font-weight:700}
+.cant .x{margin-left:auto;font-size:14px;width:auto;padding:0 12px;color:var(--rojo)}
+.ticket .pie{padding:14px 18px calc(env(safe-area-inset-bottom) + 16px);border-top:1px solid var(--linea);display:grid;gap:10px}
+.total{display:flex;justify-content:space-between;align-items:baseline;font-size:17px;font-weight:600}
+.total b{font-size:30px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+/* ---------- listas ---------- */
+.lista{display:flex;flex-direction:column;gap:8px}
+.mov{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:12px;background:var(--papel);border-radius:14px;box-shadow:inset 0 0 0 1px var(--linea);padding:12px 14px;text-align:left;width:100%}
+.mov .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:20px}
+.mov .ic.v{background:#E6F0E8;color:var(--verde)}.mov .ic.g{background:#F6E5E3;color:var(--rojo)}.mov .ic.t{background:#E5EEF7;color:var(--azul)}.mov .ic.i{background:#FFF1D9;color:#9A6A1E}
+.mov .t1{font-weight:650;font-size:15px}
+.mov .t2{font-size:13px;color:var(--gris);margin-top:2px}
+.mov .m{font-weight:750;font-variant-numeric:tabular-nums;text-align:right}
+.mov .m small{display:block;font-weight:500;font-size:12px;color:var(--gris)}
+.mov.anulada{opacity:.45}.mov.anulada .m{text-decoration:line-through}
+.filtros{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+/* ---------- tablas ---------- */
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:12.5px;color:var(--gris);font-weight:700;padding:8px 6px;border-bottom:1.5px solid var(--linea)}
+td{padding:11px 6px;border-bottom:1px solid #EEE7D9;font-variant-numeric:tabular-nums}
+td.n,th.n{text-align:right}
+tr.tot td{font-weight:750;border-bottom:0;border-top:1.5px solid var(--linea)}
+.barra{height:10px;border-radius:6px;background:#EDE5D5;overflow:hidden;min-width:60px}
+.barra i{display:block;height:100%;background:var(--oro2);border-radius:6px}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:900px){.dos{grid-template-columns:1fr}.cuenta{grid-template-columns:1fr 320px}}
+/* ---------- formularios ---------- */
+.campo{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.campo label{font-size:13px;font-weight:700;color:var(--gris)}
+.campo input,.campo select,.campo textarea{height:52px;border-radius:14px;border:0;box-shadow:inset 0 0 0 1.5px var(--linea);background:#fff;padding:0 16px;font-size:17px;outline:none;-webkit-appearance:none;appearance:none}
+.campo textarea{height:80px;padding:12px 16px;resize:none}
+.campo input:focus,.campo select:focus,.campo textarea:focus{box-shadow:inset 0 0 0 2px var(--oro)}
+.campo .dinero{font-size:26px;font-weight:700;height:64px;font-variant-numeric:tabular-nums}
+.opciones{display:flex;gap:8px;flex-wrap:wrap}
+.opciones .chip{min-height:48px;padding:0 20px;font-size:16px}
+/* ---------- modal ---------- */
+.velo{position:fixed;inset:0;background:rgba(19,38,30,.45);display:grid;place-items:center;z-index:50;padding:20px;animation:ap .18s ease}
+.modal{background:var(--papel);border-radius:24px;width:min(560px,100%);max-height:calc(100dvh - 40px);overflow:auto;padding:24px;box-shadow:0 30px 80px rgba(0,0,0,.3);animation:sube .22s cubic-bezier(.2,.8,.2,1)}
+.modal h2{margin:0 0 4px;font-size:22px}
+.modal .sub{color:var(--gris);font-size:14px;margin:0 0 18px}
+.modal .acc{display:flex;gap:10px;margin-top:20px}
+.modal .acc .btn{flex:1}
+@keyframes ap{from{opacity:0}}@keyframes sube{from{transform:translateY(24px);opacity:0}}
+.grande-total{text-align:center;padding:6px 0 16px}
+.grande-total .l{font-size:14px;color:var(--gris);font-weight:600}
+.grande-total .v{font-size:46px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.metodos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.metodo{height:76px;border-radius:16px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--linea);font-weight:700;font-size:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.metodo .e{font-size:22px}
+.metodo.on{background:var(--pino);color:#fff;box-shadow:none}
+.cambio{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-radius:14px;background:#E6F0E8;font-weight:700;font-size:18px;color:var(--verde)}
+.cambio.falta{background:#F6E5E3;color:var(--rojo)}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 28px);transform:translateX(-50%);background:var(--noche);color:#fff;padding:14px 22px;border-radius:14px;font-weight:600;z-index:80;box-shadow:0 10px 30px rgba(0,0,0,.25);animation:sube .2s ease}
+.fila{display:flex;gap:10px;align-items:center}
+.fila>*{flex:1}
+.mini{font-size:13px;color:var(--gris)}
+.etq{display:inline-block;font-size:12px;font-weight:700;padding:3px 8px;border-radius:999px;background:#EFE8DA;color:var(--gris)}
+.edit-prod{display:grid;grid-template-columns:1fr 150px 70px;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid #EEE7D9}
+.edit-prod input{height:42px;border-radius:10px;border:0;box-shadow:inset 0 0 0 1.5px var(--linea);background:#fff;padding:0 12px;font-size:15px;width:100%}
+.interr{width:52px;height:32px;border-radius:999px;background:#D7D0C2;position:relative;transition:background .2s}
+.interr::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.interr.on{background:var(--verde)}.interr.on::after{transform:translateX(20px)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav id="nav">
+  <div class="marca"><svg viewBox="0 0 60 30"><path d="M2 28L20 6l6 7 8-11 24 26z" fill="#D9AE6C"/></svg></div>
+  <button data-v="mesas"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg>Mesas</button>
+  <button data-v="movs"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Movimientos</button>
+  <button data-v="gastos"><svg viewBox="0 0 24 24"><path d="M12 3v18M17 7.5c0-1.9-2.2-3-5-3s-5 1.2-5 3.2c0 4.8 10 2.2 10 7.2 0 2-2.2 3.3-5 3.3s-5-1.2-5-3"/></svg>Gastos</button>
+  <button data-v="caja"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="12" rx="2.5"/><path d="M7 7V5.5A1.5 1.5 0 0 1 8.5 4h7A1.5 1.5 0 0 1 17 5.5V7M3 12h18"/></svg>Caja</button>
+  <button data-v="reportes"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg>Reportes</button>
+  <div class="esp"></div>
+  <button data-v="ajustes"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Ajustes</button>
+</nav>
+<main>
+  <header id="cab"></header>
+  <div class="vista" id="vista"></div>
+</main>
+<script>
+"use strict";
+const VERSION = "1.0.0";
+const PRODUCTOS_INICIALES = [{"id": "cafe-cafes-de-la-casa-cafe-andino", "sec": "cafe", "grupo": "Cafés de la casa", "nombre": "Café Andino", "precio": 10000}, {"id": "cafe-cafes-de-la-casa-americano", "sec": "cafe", "grupo": "Cafés de la casa", "nombre": "Americano", "precio": 4500}, {"id": "cafe-cafes-de-la-casa-latte", "sec": "cafe", "grupo": "Cafés de la casa", "nombre": "Latte", "precio": 6000}, {"id": "cafe-cafes-de-la-casa-cafe-crema", "sec": "cafe", "grupo": "Cafés de la casa", "nombre": "Café crema", "precio": 8000}, {"id": "cafe-cafes-de-la-casa-carajillo", "sec": "cafe", "grupo": "Cafés de la casa", "nombre": "Carajillo", "precio": 8000}, {"id": "cafe-cafes-de-la-casa-capuchino", "sec": "cafe", "grupo": "Cafés de la casa", "nombre": "Capuchino", "precio": 10000}, {"id": "cafe-cafes-de-la-casa-mocaccino", "sec": "cafe", "grupo": "Cafés de la casa", "nombre": "Mocaccino", "precio": 10000}, {"id": "cafe-cafes-de-la-casa-cafe-vienes", "sec": "cafe", "grupo": "Cafés de la casa", "nombre": "Café vienés", "precio": 12000}, {"id": "cafe-tes-y-lattes-chai-latte-tradicional", "sec": "cafe", "grupo": "Tés y lattes", "nombre": "Chai latte tradicional", "precio": 9000}, {"id": "cafe-tes-y-lattes-te-matcha", "sec": "cafe", "grupo": "Tés y lattes", "nombre": "Té matcha", "precio": 10000}, {"id": "cafe-tes-y-lattes-leche-dorada", "sec": "cafe", "grupo": "Tés y lattes", "nombre": "Leche dorada", "precio": 10000}, {"id": "cafe-tes-y-lattes-leche-con-brandy", "sec": "cafe", "grupo": "Tés y lattes", "nombre": "Leche con brandy", "precio": 7000}, {"id": "cafe-cafe-con-helado-affogato", "sec": "cafe", "grupo": "Café con helado", "nombre": "Affogato", "precio": 12000}, {"id": "cafe-cafe-con-helado-expreso-con-helado", "sec": "cafe", "grupo": "Café con helado", "nombre": "Expreso con helado", "precio": 10000}, {"id": "cafe-cafe-con-helado-expreso-ferrero-latte", "sec": "cafe", "grupo": "Café con helado", "nombre": "Expreso Ferrero latte", "precio": 10000}, {"id": "cafe-otras-bebidas-calientes-avena-caliente", "sec": "cafe", "grupo": "Otras bebidas calientes", "nombre": "Avena caliente", "precio": 7000}, {"id": "cafe-otras-bebidas-calientes-chocolate-caliente", "sec": "cafe", "grupo": "Otras bebidas calientes", "nombre": "Chocolate caliente", "precio": 8000}, {"id": "cafe-otras-bebidas-calientes-milo-caliente", "sec": "cafe", "grupo": "Otras bebidas calientes", "nombre": "Milo caliente", "precio": 8000}, {"id": "cafe-otras-bebidas-calientes-migao-de-la-abuela", "sec": "cafe", "grupo": "Otras bebidas calientes", "nombre": "Migao de la abuela", "precio": 20000}, {"id": "cafe-aromaticas-hierbabuena", "sec": "cafe", "grupo": "Aromáticas", "nombre": "Hierbabuena", "precio": 4000}, {"id": "cafe-aromaticas-jengibre-limon-y-panela", "sec": "cafe", "grupo": "Aromáticas", "nombre": "Jengibre, limón y panela", "precio": 4000}, {"id": "cafe-aromaticas-panela", "sec": "cafe", "grupo": "Aromáticas", "nombre": "Panela", "precio": 4000}, {"id": "cafe-aromaticas-tisana", "sec": "cafe", "grupo": "Aromáticas", "nombre": "Tisana", "precio": 4000}, {"id": "cafe-aromaticas-aromatica-de-frutos", "sec": "cafe", "grupo": "Aromáticas", "nombre": "Aromática de frutos", "precio": 8000}, {"id": "frios-nevados-nevado-de-arequipe", "sec": "frios", "grupo": "Nevados", "nombre": "Nevado de arequipe", "precio": 13000}, {"id": "frios-nevados-nevado-de-oreo", "sec": "frios", "grupo": "Nevados", "nombre": "Nevado de Oreo", "precio": 13000}, {"id": "frios-frappes-cafe", "sec": "frios", "grupo": "Frappés", "nombre": "Café", "precio": 13000}, {"id": "frios-frappes-capuchino", "sec": "frios", "grupo": "Frappés", "nombre": "Capuchino", "precio": 13000}, {"id": "frios-frappes-mocaccino", "sec": "frios", "grupo": "Frappés", "nombre": "Mocaccino", "precio": 13000}, {"id": "frios-frappes-milo", "sec": "frios", "grupo": "Frappés", "nombre": "Milo", "precio": 13000}, {"id": "frios-malteadas-vainilla", "sec": "frios", "grupo": "Malteadas", "nombre": "Vainilla", "precio": 12000}, {"id": "frios-malteadas-chocolate", "sec": "frios", "grupo": "Malteadas", "nombre": "Chocolate", "precio": 12000}, {"id": "frios-malteadas-capuchino", "sec": "frios", "grupo": "Malteadas", "nombre": "Capuchino", "precio": 12000}, {"id": "frios-malteadas-frutos-rojos", "sec": "frios", "grupo": "Malteadas", "nombre": "Frutos rojos", "precio": 12000}, {"id": "frios-malteadas-maracuya", "sec": "frios", "grupo": "Malteadas", "nombre": "Maracuyá", "precio": 12000}, {"id": "frios-malteadas-maracumango", "sec": "frios", "grupo": "Malteadas", "nombre": "Maracumango", "precio": 12000}, {"id": "frios-granizados-cafe", "sec": "frios", "grupo": "Granizados", "nombre": "Café", "precio": 10000}, {"id": "frios-granizados-hierbabuena", "sec": "frios", "grupo": "Granizados", "nombre": "Hierbabuena", "precio": 10000}, {"id": "frios-granizados-hierbabuena-y-limon", "sec": "frios", "grupo": "Granizados", "nombre": "Hierbabuena y limón", "precio": 10000}, {"id": "frios-granizados-cereza-y-limon", "sec": "frios", "grupo": "Granizados", "nombre": "Cereza y limón", "precio": 10000}, {"id": "frios-granizados-mandarina", "sec": "frios", "grupo": "Granizados", "nombre": "Mandarina", "precio": 10000}, {"id": "frios-granizados-maracuya", "sec": "frios", "grupo": "Granizados", "nombre": "Maracuyá", "precio": 10000}, {"id": "frios-granizados-maracumango", "sec": "frios", "grupo": "Granizados", "nombre": "Maracumango", "precio": 10000}, {"id": "frios-granizados-mango-biche", "sec": "frios", "grupo": "Granizados", "nombre": "Mango biche", "precio": 10000}, {"id": "frios-jugos-y-limonadas-jugos-naturales", "sec": "frios", "grupo": "Jugos y limonadas", "nombre": "Jugos naturales", "precio": 7000}, {"id": "frios-jugos-y-limonadas-limonada-natural", "sec": "frios", "grupo": "Jugos y limonadas", "nombre": "Limonada natural", "precio": 7000}, {"id": "frios-jugos-y-limonadas-limonada-de-hierbabuena", "sec": "frios", "grupo": "Jugos y limonadas", "nombre": "Limonada de hierbabuena", "precio": 7000}, {"id": "frios-jugos-y-limonadas-limonada-de-coco", "sec": "frios", "grupo": "Jugos y limonadas", "nombre": "Limonada de coco", "precio": 8000}, {"id": "frios-jugos-y-limonadas-limonada-de-jamaica", "sec": "frios", "grupo": "Jugos y limonadas", "nombre": "Limonada de Jamaica", "precio": 8000}, {"id": "frios-jugos-y-limonadas-milo-frio", "sec": "frios", "grupo": "Jugos y limonadas", "nombre": "Milo frío", "precio": 7000}, {"id": "frios-sodas-soda-con-limon", "sec": "frios", "grupo": "Sodas", "nombre": "Soda con limón", "precio": 6000}, {"id": "frios-sodas-soda-de-hierbabuena", "sec": "frios", "grupo": "Sodas", "nombre": "Soda de hierbabuena", "precio": 6000}, {"id": "frios-sodas-soda-andino-de-tamarindo", "sec": "frios", "grupo": "Sodas", "nombre": "Soda Andino de tamarindo", "precio": 10000}, {"id": "frios-sodas-soda-de-frutos-rojos", "sec": "frios", "grupo": "Sodas", "nombre": "Soda de frutos rojos", "precio": 12000}, {"id": "frios-sodas-soda-de-frutos-amarillos", "sec": "frios", "grupo": "Sodas", "nombre": "Soda de frutos amarillos", "precio": 12000}, {"id": "frios-sodas-soda-de-frutos-verdes", "sec": "frios", "grupo": "Sodas", "nombre": "Soda de frutos verdes", "precio": 12000}, {"id": "frios-hatsu-te-hatsu", "sec": "frios", "grupo": "Hatsu", "nombre": "Té Hatsu", "precio": 9000}, {"id": "frios-hatsu-soda-hatsu", "sec": "frios", "grupo": "Hatsu", "nombre": "Soda Hatsu", "precio": 9000}, {"id": "comer-sandwiches-andino-pollo", "sec": "comer", "grupo": "Sándwiches Andino", "nombre": "Sándwich Pollo", "precio": 18000}, {"id": "comer-sandwiches-andino-especial", "sec": "comer", "grupo": "Sándwiches Andino", "nombre": "Sándwich Especial", "precio": 20000}, {"id": "comer-sandwiches-andino-supremo", "sec": "comer", "grupo": "Sándwiches Andino", "nombre": "Sándwich Supremo", "precio": 25000}, {"id": "comer-sandwiches-andino-arabe", "sec": "comer", "grupo": "Sándwiches Andino", "nombre": "Sándwich Árabe", "precio": 28000}, {"id": "comer-horneados-empanada-de-pollo-y-jamon", "sec": "comer", "grupo": "Horneados", "nombre": "Empanada de pollo y jamón", "precio": 4000}, {"id": "comer-horneados-empanada-de-arroz-carne-y-huevo", "sec": "comer", "grupo": "Horneados", "nombre": "Empanada de arroz, carne y huevo", "precio": 4000}, {"id": "comer-horneados-pastel-de-pollo", "sec": "comer", "grupo": "Horneados", "nombre": "Pastel de pollo", "precio": 4000}, {"id": "comer-horneados-almojabana", "sec": "comer", "grupo": "Horneados", "nombre": "Almojábana", "precio": null}, {"id": "comer-horneados-pan-de-yuca", "sec": "comer", "grupo": "Horneados", "nombre": "Pan de yuca", "precio": null}, {"id": "comer-horneados-porcion-de-torta", "sec": "comer", "grupo": "Horneados", "nombre": "Porción de torta", "precio": 9000}, {"id": "dulces-helados-cono-de-helado", "sec": "dulces", "grupo": "Helados", "nombre": "Cono de helado", "precio": 4500}, {"id": "dulces-helados-vaso-de-4-onzas", "sec": "dulces", "grupo": "Helados", "nombre": "Vaso de 4 onzas", "precio": 5000}, {"id": "dulces-helados-vaso-de-8-onzas", "sec": "dulces", "grupo": "Helados", "nombre": "Vaso de 8 onzas", "precio": 9000}, {"id": "dulces-helados-brownie-caliente", "sec": "dulces", "grupo": "Helados", "nombre": "Brownie caliente", "precio": 6000}, {"id": "dulces-helados-brownie-con-helado", "sec": "dulces", "grupo": "Helados", "nombre": "Brownie con helado", "precio": 10000}, {"id": "dulces-helados-topping-adicional", "sec": "dulces", "grupo": "Helados", "nombre": "Topping adicional", "precio": 1000}, {"id": "dulces-frutas-fresas-con-chantilly", "sec": "dulces", "grupo": "Frutas", "nombre": "Fresas con chantilly", "precio": 10000}, {"id": "dulces-frutas-ensalada-de-frutas-especial", "sec": "dulces", "grupo": "Frutas", "nombre": "Ensalada de frutas especial", "precio": 15000}, {"id": "dulces-obleas-tradicional", "sec": "dulces", "grupo": "Obleas", "nombre": "Tradicional", "precio": 6000}, {"id": "dulces-obleas-arequipe-y-queso", "sec": "dulces", "grupo": "Obleas", "nombre": "Arequipe y queso", "precio": 8000}, {"id": "dulces-obleas-melocoton", "sec": "dulces", "grupo": "Obleas", "nombre": "Melocotón", "precio": 10000}, {"id": "dulces-postres-brevas-con-arequipe", "sec": "dulces", "grupo": "Postres", "nombre": "Brevas con arequipe", "precio": 3500}, {"id": "dulces-postres-cuajada-con-miel", "sec": "dulces", "grupo": "Postres", "nombre": "Cuajada con miel", "precio": 8000}, {"id": "bar-micheladas-michelada-tradicional", "sec": "bar", "grupo": "Micheladas", "nombre": "Michelada tradicional", "precio": 6000}, {"id": "bar-micheladas-michelada-andina", "sec": "bar", "grupo": "Micheladas", "nombre": "Michelada andina", "precio": 12000}, {"id": "bar-micheladas-michelada-submarina", "sec": "bar", "grupo": "Micheladas", "nombre": "Michelada submarina", "precio": 12000}, {"id": "bar-micheladas-michelada-ardiente", "sec": "bar", "grupo": "Micheladas", "nombre": "Michelada ardiente", "precio": 12000}, {"id": "bar-cervezas-sol", "sec": "bar", "grupo": "Cervezas", "nombre": "Sol", "precio": 5000}, {"id": "bar-cervezas-coronita", "sec": "bar", "grupo": "Cervezas", "nombre": "Coronita", "precio": 5000}, {"id": "bar-cervezas-estrella-galicia", "sec": "bar", "grupo": "Cervezas", "nombre": "Estrella Galicia", "precio": 10000}, {"id": "bar-cervezas-modelo", "sec": "bar", "grupo": "Cervezas", "nombre": "Modelo", "precio": 10000}, {"id": "bar-cervezas-peroni", "sec": "bar", "grupo": "Cervezas", "nombre": "Peroni", "precio": 12000}, {"id": "bar-cervezas-smirnoff", "sec": "bar", "grupo": "Cervezas", "nombre": "Smirnoff", "precio": 12000}, {"id": "bar-licores-aguardiente-1-000-ml", "sec": "bar", "grupo": "Licores", "nombre": "Aguardiente 1.000 ml", "precio": 150000}, {"id": "bar-licores-aguardiente-750-ml", "sec": "bar", "grupo": "Licores", "nombre": "Aguardiente 750 ml", "precio": 100000}, {"id": "bar-licores-ron-caldas-750-ml", "sec": "bar", "grupo": "Licores", "nombre": "Ron Caldas 750 ml", "precio": 100000}, {"id": "bar-licores-smirnoff", "sec": "bar", "grupo": "Licores", "nombre": "Smirnoff", "precio": 100000}, {"id": "bar-licores-buchanan-s-750-ml", "sec": "bar", "grupo": "Licores", "nombre": "Buchanan's 750 ml", "precio": 250000}, {"id": "bar-licores-buchanan-s-master", "sec": "bar", "grupo": "Licores", "nombre": "Buchanan's Master", "precio": 300000}, {"id": "bar-licores-don-julio", "sec": "bar", "grupo": "Licores", "nombre": "Don Julio", "precio": 280000}, {"id": "bar-licores-don-julio-70", "sec": "bar", "grupo": "Licores", "nombre": "Don Julio 70", "precio": 500000}];
+const SECCIONES = {cafe:"Calientes", frios:"Fríos", comer:"Para comer", dulces:"Dulces", bar:"Bar", otros:"Otros"};
+const METODOS = ["Efectivo", "Nequi", "Tarjeta"];
+const ICONO_METODO = {Efectivo:"💵", Nequi:"📱", Tarjeta:"💳"};
+const CAT_GASTO = ["Insumos y proveedores", "Nómina", "Arriendo", "Servicios públicos", "Mantenimiento", "Publicidad", "Impuestos", "Otros"];
+
+/* ================= utilidades ================= */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = n => "$" + Math.round(Number(n) || 0).toLocaleString("es-CO");
+const num = s => Number(String(s ?? "").replace(/[^\d-]/g, "")) || 0;
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const hoy = (d = new Date()) => { const z = n => String(n).padStart(2, "0"); return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}`; };
+const hora = ts => new Date(ts).toLocaleTimeString("es-CO", {hour: "numeric", minute: "2-digit"});
+const fechaLarga = f => { const [y, m, d] = f.split("-").map(Number); return new Date(y, m - 1, d).toLocaleDateString("es-CO", {weekday: "long", day: "numeric", month: "long"}); };
+const fechaCorta = f => { const [y, m, d] = f.split("-").map(Number); return new Date(y, m - 1, d).toLocaleDateString("es-CO", {day: "numeric", month: "short"}); };
+const sumar = (a, f) => a.reduce((s, x) => s + (f ? f(x) : x), 0);
+const pl = (n, uno, varios) => `${n} ${n === 1 ? uno : varios}`;
+function toast(t) { const d = document.createElement("div"); d.className = "toast"; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 2200); }
+function campoDinero(el) { // formatea mientras se escribe
+  el.addEventListener("input", () => { const v = num(el.value); el.value = v ? v.toLocaleString("es-CO") : ""; el.dispatchEvent(new Event("cambio")); });
+}
+
+/* ================= base de datos (IndexedDB) ================= */
+const DB = {
+  db: null,
+  abrir() {
+    return new Promise((ok, mal) => {
+      const r = indexedDB.open("andino-caja", 1);
+      r.onupgradeneeded = () => { const d = r.result; d.createObjectStore("kv"); d.createObjectStore("movs", {keyPath: "id"}); d.createObjectStore("cierres", {keyPath: "id"}); };
+      r.onsuccess = () => { this.db = r.result; ok(); };
+      r.onerror = () => mal(r.error);
+    });
+  },
+  _req(store, modo, fn) {
+    return new Promise((ok, mal) => {
+      const t = this.db.transaction(store, modo); const r = fn(t.objectStore(store));
+      t.oncomplete = () => ok(r && "result" in r ? r.result : undefined); t.onerror = () => mal(t.error); t.onabort = () => mal(t.error);
+    });
+  },
+  leer(k) { return this._req("kv", "readonly", s => s.get(k)); },
+  guardarKV(k, v) { return this._req("kv", "readwrite", s => s.put(v, k)); },
+  todos(store) { return this._req(store, "readonly", s => s.getAll()); },
+  poner(store, v) { return this._req(store, "readwrite", s => s.put(v)); },
+  vaciar() { return Promise.all(["kv", "movs", "cierres"].map(st => this._req(st, "readwrite", s => s.clear()))); },
+};
+
+/* ================= estado ================= */
+let S = null;          // configuración, productos, cuentas abiertas, jornada
+let MOVS = [];         // ventas, gastos, ingresos, traslados
+let CIERRES = [];
+let vista = "mesas", mesaActual = null, catActual = "cafe", busqueda = "";
+let filtroMov = "todos", rangoRep = "hoy", repDesde = hoy(), repHasta = hoy();
+
+function estadoInicial() {
+  const mesas = Array.from({length: 15}, (_, i) => "Mesa " + (i + 1)).concat(["Barra", "Para llevar", "Domicilio"]);
+  return {mesas, productos: PRODUCTOS_INICIALES.map(p => ({...p, activo: true})), cuentas: {}, jornada: null, baseSugerida: 0};
+}
+async function guardar() { await DB.guardarKV("estado", S); }
+async function guardarMov(m) { const i = MOVS.findIndex(x => x.id === m.id); if (i >= 0) MOVS[i] = m; else MOVS.push(m); await DB.poner("movs", m); }
+
+/* ================= cálculos de caja ================= */
+function movsDe(jid) { return MOVS.filter(m => m.jornada === jid && !m.anulada); }
+function resumenJornada(jid, base) {
+  const ms = movsDe(jid); const r = {};
+  for (const met of METODOS) r[met] = {ventas: 0, ingresos: 0, egresos: 0, entra: 0, sale: 0};
+  for (const m of ms) {
+    if (m.tipo === "venta") for (const p of m.pagos) r[p.metodo] && (r[p.metodo].ventas += p.monto);
+    if (m.tipo === "gasto" && r[m.metodo]) r[m.metodo].egresos += m.monto;
+    if (m.tipo === "ingreso" && r[m.metodo]) r[m.metodo].ingresos += m.monto;
+    if (m.tipo === "traslado") { r[m.desde] && (r[m.desde].sale += m.monto); r[m.hacia] && (r[m.hacia].entra += m.monto); }
+  }
+  for (const met of METODOS) { const x = r[met]; x.base = met === "Efectivo" ? base : 0; x.esperado = x.base + x.ventas + x.ingresos - x.egresos + x.entra - x.sale; }
+  const ventas = ms.filter(m => m.tipo === "venta");
+  return {porMetodo: r, ventasTotal: sumar(ventas, m => m.total), nCuentas: ventas.length, gastosTotal: sumar(ms.filter(m => m.tipo === "gasto"), m => m.monto)};
+}
+const totalCuenta = c => sumar(c.items, i => i.precio * i.cant);
+
+/* ================= navegación ================= */
+document.getElementById("nav").addEventListener("click", e => {
+  const b = e.target.closest("button[data-v]"); if (!b) return;
+  vista = b.dataset.v; mesaActual = null; render();
+});
+function cabecera(titulo, sub = "") {
+  const j = S.jornada;
+  const est = j ? `<button class="estado" onclick="ir('caja')"><i></i>Caja abierta · ${hora(j.apertura)}</button>`
+               : `<button class="estado cerrada" onclick="abrirCaja()"><i></i>Caja cerrada · Abrir</button>`;
+  $("#cab").innerHTML = `<div><h1>${titulo}</h1>${sub ? `<div class="sub">${sub}</div>` : ""}</div><div class="der">${est}</div>`;
+}
+function ir(v) { vista = v; mesaActual = null; render(); }
+function render() {
+  document.querySelectorAll("#nav button[data-v]").forEach(b => b.classList.toggle("on", b.dataset.v === vista));
+  const v = $("#vista"); v.style.padding = ""; v.scrollTop = 0;
+  if (mesaActual) return vCuenta();
+  ({mesas: vMesas, movs: vMovs, gastos: vGastos, caja: vCaja, reportes: vReportes, ajustes: vAjustes})[vista]();
+}
+
+/* ================= modal ================= */
+function modal(html, alMontar) {
+  cerrarModal();
+  const v = document.createElement("div"); v.className = "velo"; v.id = "velo";
+  v.innerHTML = `<div class="modal" role="dialog" aria-modal="true">${html}</div>`;
+  v.addEventListener("click", e => { if (e.target === v) cerrarModal(); });
+  document.body.appendChild(v);
+  if (alMontar) alMontar(v.firstElementChild);
+  const f = v.querySelector("[autofocus]"); if (f) setTimeout(() => f.focus(), 60);
+  return v.firstElementChild;
+}
+function cerrarModal() { const v = $("#velo"); if (v) v.remove(); }
+function confirmar(titulo, texto, si = "Sí, continuar", peligro = true) {
+  return new Promise(ok => {
+    const m = modal(`<h2>${titulo}</h2><p class="sub">${texto}</p><div class="acc"><button class="btn sec" data-r="0">Cancelar</button><button class="btn ${peligro ? "peligro" : ""}" data-r="1">${si}</button></div>`);
+    m.querySelectorAll("[data-r]").forEach(b => b.onclick = () => { cerrarModal(); ok(b.dataset.r === "1"); });
+  });
+}
+
+/* ================= apertura de caja ================= */
+function abrirCaja() {
+  const m = modal(`<h2>Abrir caja</h2><p class="sub">${fechaLarga(hoy())}. ¿Con cuánto efectivo empieza la caja?</p>
+    <div class="campo"><label>Base en efectivo</label><input class="dinero" id="base" inputmode="numeric" value="${S.baseSugerida ? S.baseSugerida.toLocaleString("es-CO") : ""}" placeholder="0" autofocus></div>
+    <div class="acc"><button class="btn sec" onclick="cerrarModal()">Ahora no</button><button class="btn" id="ok">Abrir caja</button></div>`);
+  campoDinero(m.querySelector("#base"));
+  m.querySelector("#ok").onclick = async () => {
+    S.jornada = {id: uid(), fecha: hoy(), apertura: Date.now(), base: num(m.querySelector("#base").value)};
+    await guardar(); cerrarModal(); toast("Caja abierta"); render();
+  };
+}
+function requiereCaja() { if (S.jornada) return true; abrirCaja(); return false; }
+
+/* ================= MESAS ================= */
+function vMesas() {
+  const abiertas = Object.keys(S.cuentas).filter(k => S.cuentas[k].items.length);
+  cabecera("Mesas", abiertas.length ? `${abiertas.length} ${abiertas.length === 1 ? "mesa ocupada" : "mesas ocupadas"} · ${fmt(sumar(abiertas, k => totalCuenta(S.cuentas[k])))} por cobrar` : "Todas libres");
+  let h = "";
+  if (!S.jornada) h += `<div class="aviso"><p><b>La caja está cerrada.</b> Ábrela con la base de efectivo para empezar a registrar ventas.</p><button class="btn oro" onclick="abrirCaja()">Abrir caja</button></div>`;
+  h += `<div class="mesas">` + S.mesas.map(nm => {
+    const c = S.cuentas[nm]; const ocup = c && c.items.length;
+    return `<button class="mesa ${ocup ? "ocupada" : ""}" data-m="${esc(nm)}"><span class="pt"></span><div><div class="nom">${esc(nm)}</div>
+      <div class="det">${ocup ? `${pl(sumar(c.items, i => i.cant), "producto", "productos")} · desde ${hora(c.abierta)}` : "Libre"}</div></div>
+      <div class="tot">${ocup ? fmt(totalCuenta(c)) : ""}</div></button>`;
+  }).join("") + `</div>`;
+  $("#vista").innerHTML = h;
+  $("#vista").querySelectorAll(".mesa").forEach(b => b.onclick = () => { if (!requiereCaja()) return; mesaActual = b.dataset.m; busqueda = ""; render(); });
+}
+
+/* ================= CUENTA DE UNA MESA ================= */
+function cuentaDe(nm) { if (!S.cuentas[nm]) S.cuentas[nm] = {items: [], abierta: Date.now()}; return S.cuentas[nm]; }
+function vCuenta() {
+  const nm = mesaActual; const c = cuentaDe(nm);
+  cabecera(esc(nm), c.items.length ? `Abierta desde ${hora(c.abierta)}` : "Nueva cuenta");
+  const v = $("#vista"); v.style.padding = "0";
+  v.innerHTML = `<div class="cuenta"><div class="prod" id="prod"></div><div class="ticket" id="ticket"></div></div>`;
+  pintarProductos(); pintarTicket();
+}
+function pintarProductos() {
+  const secs = Object.keys(SECCIONES).filter(s => S.productos.some(p => p.sec === s && p.activo));
+  if (!secs.includes(catActual)) catActual = secs[0];
+  const q = busqueda.trim().toLowerCase();
+  const lista = S.productos.filter(p => p.activo && (q ? (p.nombre + " " + p.grupo).toLowerCase().includes(q) : p.sec === catActual));
+  const grupos = {}; lista.forEach(p => (grupos[q ? SECCIONES[p.sec] : p.grupo] ||= []).push(p));
+  $("#prod").innerHTML = `<div class="fila" style="margin-bottom:0"><button class="btn sec" style="flex:none" onclick="ir('mesas')">‹ Mesas</button>
+      <input class="buscar" id="q" placeholder="Buscar producto…" value="${esc(busqueda)}" style="margin:0"></div>
+    <div class="cats" style="margin-top:12px">${secs.map(s => `<button class="chip ${s === catActual && !q ? "on" : ""}" data-s="${s}">${SECCIONES[s]}</button>`).join("")}</div>
+    ${Object.entries(grupos).map(([g, ps]) => `<div class="grupo-t">${esc(g)}</div><div class="prods">${ps.map(p => `<button class="p" data-p="${p.id}"><span class="n">${esc(p.nombre)}</span><span class="pr">${p.precio == null ? "Precio a mano" : fmt(p.precio)}</span></button>`).join("")}</div>`).join("") || `<div class="vacio">No hay productos con ese nombre.</div>`}
+    <div class="grupo-t">Fuera de carta</div><div class="prods"><button class="p libre" id="libre"><span class="n">Otro producto</span><span class="pr">Nombre y precio</span></button></div>`;
+  const qi = $("#q"); qi.oninput = () => { busqueda = qi.value; const pos = qi.selectionStart; pintarProductos(); const n = $("#q"); n.focus(); n.setSelectionRange(pos, pos); };
+  $("#prod").querySelectorAll("[data-s]").forEach(b => b.onclick = () => { catActual = b.dataset.s; busqueda = ""; pintarProductos(); });
+  $("#prod").querySelectorAll("[data-p]").forEach(b => b.onclick = () => agregar(S.productos.find(p => p.id === b.dataset.p)));
+  $("#libre").onclick = () => productoLibre();
+}
+function agregar(p, precio) {
+  if (p.precio == null && precio == null) return pedirPrecio(p);
+  const c = cuentaDe(mesaActual); const pr = precio ?? p.precio;
+  const l = c.items.find(i => i.pid === p.id && i.precio === pr);
+  if (l) l.cant++; else c.items.push({pid: p.id, nombre: p.nombre, grupo: p.grupo, precio: pr, cant: 1});
+  if (c.items.length === 1 && c.items[0].cant === 1) c.abierta = Date.now();
+  guardar(); pintarTicket();
+}
+function pedirPrecio(p) {
+  const m = modal(`<h2>${esc(p.nombre)}</h2><p class="sub">${esc(p.grupo)} · este producto no tiene precio fijo en la carta.</p>
+    <div class="campo"><label>Precio</label><input class="dinero" id="pr" inputmode="numeric" placeholder="0" autofocus></div>
+    <label class="mini"><input type="checkbox" id="fijar"> Guardar este precio en la carta</label>
+    <div class="acc"><button class="btn sec" onclick="cerrarModal()">Cancelar</button><button class="btn" id="ok">Agregar</button></div>`);
+  campoDinero(m.querySelector("#pr"));
+  m.querySelector("#ok").onclick = () => {
+    const v = num(m.querySelector("#pr").value); if (!v) return;
+    if (m.querySelector("#fijar").checked) { p.precio = v; }
+    cerrarModal(); agregar(p, v); if (p.precio === v) pintarProductos();
+  };
+}
+function productoLibre() {
+  const m = modal(`<h2>Otro producto</h2><p class="sub">Para algo que no está en la carta.</p>
+    <div class="campo"><label>Nombre</label><input id="nm" placeholder="Ej. Adición de queso" autofocus></div>
+    <div class="campo"><label>Precio</label><input class="dinero" id="pr" inputmode="numeric" placeholder="0"></div>
+    <div class="acc"><button class="btn sec" onclick="cerrarModal()">Cancelar</button><button class="btn" id="ok">Agregar</button></div>`);
+  campoDinero(m.querySelector("#pr"));
+  m.querySelector("#ok").onclick = () => {
+    const n = m.querySelector("#nm").value.trim(), v = num(m.querySelector("#pr").value); if (!n || !v) return;
+    cerrarModal(); agregar({id: "libre-" + n.toLowerCase(), nombre: n, grupo: "Fuera de carta", precio: v});
+  };
+}
+function pintarTicket() {
+  const c = cuentaDe(mesaActual); const t = totalCuenta(c);
+  $("#ticket").innerHTML = `<div class="cab"><b>${esc(mesaActual)}</b><span class="etq">${pl(sumar(c.items, i => i.cant), "producto", "productos")}</span>
+      ${c.items.length ? `<button class="btn sec" style="margin-left:auto;min-height:40px;padding:0 14px;font-size:14px" id="mover">Cambiar mesa</button>` : ""}</div>
+    <div class="lineas">${c.items.length ? c.items.map((i, k) => `<div class="lin"><div><div class="n">${esc(i.nombre)}</div><div class="g">${esc(i.grupo)} · ${fmt(i.precio)}</div></div><div class="s">${fmt(i.precio * i.cant)}</div>
+        <div class="cant"><button data-k="${k}" data-d="-1">−</button><span>${i.cant}</span><button data-k="${k}" data-d="1">+</button><button class="x" data-k="${k}" data-d="x">Quitar</button></div></div>`).join("")
+      : `<div class="vacio">Toca los productos para<br>agregarlos a la cuenta.</div>`}</div>
+    <div class="pie"><div class="total"><span>Total</span><b>${fmt(t)}</b></div>
+      <button class="btn oro grande bloque" id="cobrar" ${t ? "" : "disabled"}>Cobrar ${t ? fmt(t) : ""}</button></div>`;
+  $("#ticket").querySelectorAll("[data-k]").forEach(b => b.onclick = () => {
+    const i = c.items[+b.dataset.k]; if (b.dataset.d === "x") c.items.splice(+b.dataset.k, 1); else { i.cant += +b.dataset.d; if (i.cant <= 0) c.items.splice(+b.dataset.k, 1); }
+    guardar(); pintarTicket();
+  });
+  $("#cobrar").onclick = () => cobrar(mesaActual);
+  const mv = $("#mover"); if (mv) mv.onclick = () => moverMesa(mesaActual);
+}
+function moverMesa(de) {
+  const libres = S.mesas.filter(m => m !== de);
+  const m = modal(`<h2>Cambiar de mesa</h2><p class="sub">La cuenta de ${esc(de)} pasa a la mesa que elijas. Si ya tiene productos, se juntan.</p>
+    <div class="opciones">${libres.map(x => `<button class="chip" data-m="${esc(x)}">${esc(x)}${S.cuentas[x]?.items.length ? " ·" : ""}</button>`).join("")}</div>
+    <div class="acc"><button class="btn sec" onclick="cerrarModal()">Cancelar</button></div>`);
+  m.querySelectorAll("[data-m]").forEach(b => b.onclick = async () => {
+    const a = cuentaDe(b.dataset.m), o = S.cuentas[de];
+    for (const it of o.items) { const l = a.items.find(i => i.pid === it.pid && i.precio === it.precio); if (l) l.cant += it.cant; else a.items.push({...it}); }
+    if (!a.abierta || a.items.length === o.items.length) a.abierta = o.abierta;
+    delete S.cuentas[de]; await guardar(); cerrarModal(); mesaActual = b.dataset.m; toast(`Cuenta pasada a ${b.dataset.m}`); render();
+  });
+}
+
+/* ================= COBRO ================= */
+function cobrar(nm) {
+  const c = S.cuentas[nm]; const sub = totalCuenta(c);
+  let metodo = "Efectivo", dividido = false, desc = 0;
+  const m = modal(`<h2>Cobrar ${esc(nm)}</h2><p class="sub">${pl(sumar(c.items, i => i.cant), "producto", "productos")}</p>
+    <div class="grande-total"><div class="l">Total a pagar</div><div class="v" id="gt">${fmt(sub)}</div></div>
+    <div class="metodos" id="mets">${METODOS.map(x => `<button class="metodo" data-m="${x}"><span class="e">${ICONO_METODO[x]}</span>${x}</button>`).join("")}</div>
+    <div id="det"></div>
+    <div class="fila" style="margin-top:6px"><button class="chip" id="div">Dividir pago</button><button class="chip" id="dsc">Descuento</button></div>
+    <div id="dscBox"></div>
+    <div class="acc"><button class="btn sec" onclick="cerrarModal()">Cancelar</button><button class="btn grande" id="ok">Registrar pago</button></div>`);
+  const total = () => Math.max(0, sub - desc);
+  const pintar = () => {
+    m.querySelector("#gt").textContent = fmt(total());
+    m.querySelectorAll(".metodo").forEach(b => b.classList.toggle("on", !dividido && b.dataset.m === metodo));
+    m.querySelector("#div").classList.toggle("on", dividido);
+    const det = m.querySelector("#det");
+    if (dividido) {
+      det.innerHTML = METODOS.map(x => `<div class="campo"><label>${ICONO_METODO[x]} ${x}</label><input class="dinero" data-dv="${x}" inputmode="numeric" placeholder="0"></div>`).join("") + `<div class="cambio" id="falta"></div>`;
+      det.querySelectorAll("[data-dv]").forEach(i => { campoDinero(i); i.addEventListener("cambio", revisar); });
+    } else if (metodo === "Efectivo") {
+      det.innerHTML = `<div class="campo"><label>Recibido</label><input class="dinero" id="rec" inputmode="numeric" placeholder="${total().toLocaleString("es-CO")}"></div>
+        <div class="opciones" style="margin-bottom:12px">${[0, 20000, 50000, 100000].filter(v => !v || v >= total()).map(v => `<button class="chip" data-r="${v}">${v ? fmt(v) : "Exacto"}</button>`).join("")}</div>
+        <div class="cambio" id="cam"></div>`;
+      const rec = det.querySelector("#rec"); campoDinero(rec); rec.addEventListener("cambio", revisar);
+      det.querySelectorAll("[data-r]").forEach(b => b.onclick = () => { rec.value = (+b.dataset.r || total()).toLocaleString("es-CO"); revisar(); });
+    } else det.innerHTML = `<p class="mini" style="margin:0 0 6px">Confirma en ${metodo === "Nequi" ? "la app o la notificación de Nequi" : "el datáfono"} que el pago de ${fmt(total())} entró antes de registrarlo.</p>`;
+    revisar();
+  };
+  function revisar() {
+    const ok = m.querySelector("#ok");
+    if (dividido) {
+      const s = sumar([...m.querySelectorAll("[data-dv]")], i => num(i.value)); const f = total() - s; const el = m.querySelector("#falta");
+      el.className = "cambio" + (f !== 0 ? " falta" : ""); el.innerHTML = f > 0 ? `<span>Falta</span><span>${fmt(f)}</span>` : f < 0 ? `<span>Sobra</span><span>${fmt(-f)}</span>` : `<span>Completo</span><span>✓</span>`;
+      ok.disabled = f !== 0;
+    } else if (metodo === "Efectivo") {
+      const r = num(m.querySelector("#rec").value) || total(); const cam = r - total(); const el = m.querySelector("#cam");
+      el.className = "cambio" + (cam < 0 ? " falta" : ""); el.innerHTML = cam < 0 ? `<span>Falta</span><span>${fmt(-cam)}</span>` : `<span>Cambio</span><span>${fmt(cam)}</span>`;
+      ok.disabled = cam < 0;
+    } else ok.disabled = false;
+  }
+  m.querySelectorAll(".metodo").forEach(b => b.onclick = () => { metodo = b.dataset.m; dividido = false; pintar(); });
+  m.querySelector("#div").onclick = () => { dividido = !dividido; pintar(); };
+  m.querySelector("#dsc").onclick = () => {
+    const box = m.querySelector("#dscBox");
+    if (box.innerHTML) { box.innerHTML = ""; desc = 0; pintar(); return; }
+    box.innerHTML = `<div class="campo" style="margin-top:12px"><label>Descuento</label><input class="dinero" id="dv" inputmode="numeric" placeholder="0"></div>`;
+    const i = box.querySelector("#dv"); campoDinero(i); i.addEventListener("cambio", () => { desc = Math.min(sub, num(i.value)); pintar(); i.focus(); });
+  };
+  m.querySelector("#ok").onclick = async () => {
+    const t = total(); let pagos, recibido = null, cambio = 0;
+    if (dividido) pagos = [...m.querySelectorAll("[data-dv]")].map(i => ({metodo: i.dataset.dv, monto: num(i.value)})).filter(p => p.monto > 0);
+    else { pagos = [{metodo, monto: t}]; if (metodo === "Efectivo") { recibido = num(m.querySelector("#rec").value) || t; cambio = recibido - t; } }
+    const venta = {id: uid(), tipo: "venta", ts: Date.now(), fecha: S.jornada.fecha, jornada: S.jornada.id, mesa: nm, abierta: c.abierta,
+      items: c.items.map(i => ({...i})), subtotal: sub, descuento: desc, total: t, pagos, recibido, cambio, anulada: false};
+    await guardarMov(venta); delete S.cuentas[nm]; await guardar();
+    cerrarModal(); mesaActual = null; vista = "mesas"; render();
+    toast(cambio > 0 ? `Pago registrado · cambio ${fmt(cambio)}` : "Pago registrado");
+  };
+  pintar();
+}
+
+/* ================= MOVIMIENTOS ================= */
+const ETQ = {venta: ["v", "🧾"], gasto: ["g", "↓"], ingreso: ["i", "↑"], traslado: ["t", "⇄"]};
+function filaMov(m) {
+  const [cl, ic] = ETQ[m.tipo];
+  let t1, t2, val;
+  if (m.tipo === "venta") { t1 = `${m.mesa} · ${pl(sumar(m.items, i => i.cant), "producto", "productos")}`; t2 = m.pagos.map(p => p.metodo).join(" + "); val = fmt(m.total); }
+  if (m.tipo === "gasto") { t1 = m.concepto; t2 = `${m.categoria} · ${m.metodo}`; val = "−" + fmt(m.monto); }
+  if (m.tipo === "ingreso") { t1 = m.concepto; t2 = `Ingreso extra · ${m.metodo}`; val = fmt(m.monto); }
+  if (m.tipo === "traslado") { t1 = `${m.desde} → ${m.hacia}`; t2 = m.nota || "Traslado de dinero"; val = fmt(m.monto); }
+  return `<button class="mov ${m.anulada ? "anulada" : ""}" data-id="${m.id}"><span class="ic ${cl}">${ic}</span><div><div class="t1">${esc(t1)}</div><div class="t2">${hora(m.ts)} · ${esc(t2)}${m.anulada ? " · Anulado" : ""}</div></div><div class="m">${val}</div></button>`;
+}
+function vMovs() {
+  const j = S.jornada;
+  const fechas = [...new Set(MOVS.map(m => m.fecha))].sort().reverse();
+  const fSel = vMovs.fecha || (j ? j.fecha : fechas[0] || hoy());
+  let ms = MOVS.filter(m => m.fecha === fSel);
+  if (filtroMov !== "todos") ms = ms.filter(m => m.tipo === filtroMov);
+  ms.sort((a, b) => b.ts - a.ts);
+  cabecera("Movimientos", fechaLarga(fSel));
+  const opF = [...new Set([fSel, hoy(), ...fechas])].sort().reverse();
+  $("#vista").innerHTML = `<div class="filtros">
+      ${[["todos", "Todos"], ["venta", "Ventas"], ["gasto", "Gastos"], ["ingreso", "Ingresos extra"], ["traslado", "Traslados"]].map(([k, t]) => `<button class="chip ${filtroMov === k ? "on" : ""}" data-f="${k}">${t}</button>`).join("")}
+      <select id="fsel" class="chip" style="margin-left:auto;-webkit-appearance:none;appearance:none">${opF.map(f => `<option value="${f}" ${f === fSel ? "selected" : ""}>${fechaCorta(f)}${f === hoy() ? " (hoy)" : ""}</option>`).join("")}</select></div>
+    <div class="fila" style="margin-bottom:16px"><button class="btn sec" onclick="nuevoIngreso()">+ Ingreso extra</button><button class="btn sec" onclick="nuevoTraslado()">⇄ Trasladar dinero</button><button class="btn sec" onclick="nuevoGasto()">− Registrar gasto</button></div>
+    <div class="lista">${ms.map(filaMov).join("") || `<div class="vacio">No hay movimientos ${filtroMov !== "todos" ? "de este tipo " : ""}en este día.</div>`}</div>`;
+  $("#vista").querySelectorAll("[data-f]").forEach(b => b.onclick = () => { filtroMov = b.dataset.f; vMovs(); });
+  $("#fsel").onchange = e => { vMovs.fecha = e.target.value; vMovs(); };
+  $("#vista").querySelectorAll(".mov").forEach(b => b.onclick = () => detalleMov(MOVS.find(m => m.id === b.dataset.id)));
+}
+function detalleMov(m) {
+  let cuerpo = "";
+  if (m.tipo === "venta") {
+    cuerpo = `<table><tr><th>Producto</th><th class="n">Cant.</th><th class="n">Valor</th></tr>${m.items.map(i => `<tr><td>${esc(i.nombre)}<div class="mini">${esc(i.grupo)}</div></td><td class="n">${i.cant}</td><td class="n">${fmt(i.precio * i.cant)}</td></tr>`).join("")}
+      ${m.descuento ? `<tr><td>Descuento</td><td></td><td class="n">−${fmt(m.descuento)}</td></tr>` : ""}<tr class="tot"><td>Total</td><td></td><td class="n">${fmt(m.total)}</td></tr></table>
+      <div style="margin-top:14px">${m.pagos.map(p => `<div class="fila mini" style="font-size:15px;color:var(--tinta)"><span>${ICONO_METODO[p.metodo]} ${p.metodo}</span><b style="text-align:right">${fmt(p.monto)}</b></div>`).join("")}
+      ${m.recibido ? `<div class="mini" style="margin-top:6px">Recibido ${fmt(m.recibido)} · cambio ${fmt(m.cambio)}</div>` : ""}</div>`;
+  } else {
+    cuerpo = `<table>${m.tipo === "traslado" ? `<tr><td>De</td><td class="n">${m.desde}</td></tr><tr><td>A</td><td class="n">${m.hacia}</td></tr>` : `<tr><td>Concepto</td><td class="n">${esc(m.concepto)}</td></tr>${m.categoria ? `<tr><td>Categoría</td><td class="n">${esc(m.categoria)}</td></tr>` : ""}<tr><td>Medio</td><td class="n">${m.metodo}</td></tr>`}
+      ${m.nota ? `<tr><td>Nota</td><td class="n">${esc(m.nota)}</td></tr>` : ""}<tr class="tot"><td>Valor</td><td class="n">${fmt(m.monto)}</td></tr></table>`;
+  }
+  const t = {venta: "Venta · " + m.mesa, gasto: "Gasto", ingreso: "Ingreso extra", traslado: "Traslado"}[m.tipo];
+  const cerrada = CIERRES.some(c => c.jornada === m.jornada);
+  const md = modal(`<h2>${esc(t)}</h2><p class="sub">${fechaLarga(m.fecha)} · ${hora(m.ts)}${m.anulada ? " · <b style='color:var(--rojo)'>Anulado</b>" : ""}</p>${cuerpo}
+    <div class="acc"><button class="btn sec" onclick="cerrarModal()">Cerrar</button>${!m.anulada && !cerrada ? `<button class="btn peligro" id="anular">Anular</button>` : ""}</div>
+    ${cerrada && !m.anulada ? `<p class="mini" style="margin-top:12px">Este día ya tiene cierre de caja, por eso no se puede anular.</p>` : ""}`);
+  const a = md.querySelector("#anular");
+  if (a) a.onclick = async () => {
+    if (!(await confirmar("¿Anular este movimiento?", `Dejará de contar en la caja y en los reportes. Seguirá visible como anulado.`, "Anular"))) return;
+    m.anulada = true; m.anuladaTs = Date.now(); await guardarMov(m); toast("Movimiento anulado"); render();
+  };
+}
+
+/* ================= GASTOS, INGRESOS, TRASLADOS ================= */
+function opcionesMetodo(sel = "Efectivo") { return `<div class="metodos" id="mets">${METODOS.map(x => `<button class="metodo ${x === sel ? "on" : ""}" data-m="${x}"><span class="e">${ICONO_METODO[x]}</span>${x}</button>`).join("")}</div>`; }
+function activarMetodos(m, cb) { m.querySelectorAll("#mets .metodo").forEach(b => b.onclick = () => { m.querySelectorAll("#mets .metodo").forEach(x => x.classList.toggle("on", x === b)); cb(b.dataset.m); }); }
+function nuevoGasto() {
+  if (!requiereCaja()) return;
+  let met = "Efectivo";
+  const m = modal(`<h2>Registrar gasto</h2><p class="sub">Dinero que sale del negocio.</p>
+    <div class="campo"><label>Valor</label><input class="dinero" id="v" inputmode="numeric" placeholder="0" autofocus></div>
+    <div class="campo"><label>Concepto</label><input id="c" placeholder="Ej. Leche y hielo"></div>
+    <div class="campo"><label>Categoría</label><select id="cat">${CAT_GASTO.map(x => `<option>${x}</option>`).join("")}</select></div>
+    <div class="campo"><label>¿De dónde sale el dinero?</label></div>${opcionesMetodo()}
+    <div class="campo"><label>Nota (opcional)</label><input id="n" placeholder="Proveedor, factura…"></div>
+    <div class="acc"><button class="btn sec" onclick="cerrarModal()">Cancelar</button><button class="btn" id="ok">Guardar gasto</button></div>`);
+  campoDinero(m.querySelector("#v")); activarMetodos(m, x => met = x);
+  m.querySelector("#ok").onclick = async () => {
+    const v = num(m.querySelector("#v").value), c = m.querySelector("#c").value.trim(); if (!v || !c) return toast("Escribe el valor y el concepto");
+    await guardarMov({id: uid(), tipo: "gasto", ts: Date.now(), fecha: S.jornada.fecha, jornada: S.jornada.id, concepto: c, categoria: m.querySelector("#cat").value, monto: v, metodo: met, nota: m.querySelector("#n").value.trim(), anulada: false});
+    cerrarModal(); toast("Gasto registrado"); render();
+  };
+}
+function nuevoIngreso() {
+  if (!requiereCaja()) return;
+  let met = "Efectivo";
+  const m = modal(`<h2>Ingreso extra</h2><p class="sub">Dinero que entra y no es una venta, por ejemplo un aporte de los socios.</p>
+    <div class="campo"><label>Valor</label><input class="dinero" id="v" inputmode="numeric" placeholder="0" autofocus></div>
+    <div class="campo"><label>Concepto</label><input id="c" placeholder="Ej. Aporte para compras"></div>
+    <div class="campo"><label>¿Dónde entra el dinero?</label></div>${opcionesMetodo()}
+    <div class="acc"><button class="btn sec" onclick="cerrarModal()">Cancelar</button><button class="btn" id="ok">Guardar</button></div>`);
+  campoDinero(m.querySelector("#v")); activarMetodos(m, x => met = x);
+  m.querySelector("#ok").onclick = async () => {
+    const v = num(m.querySelector("#v").value), c = m.querySelector("#c").value.trim(); if (!v || !c) return toast("Escribe el valor y el concepto");
+    await guardarMov({id: uid(), tipo: "ingreso", ts: Date.now(), fecha: S.jornada.fecha, jornada: S.jornada.id, concepto: c, monto: v, metodo: met, anulada: false});
+    cerrarModal(); toast("Ingreso registrado"); render();
+  };
+}
+function nuevoTraslado() {
+  if (!requiereCaja()) return;
+  const m = modal(`<h2>Trasladar dinero</h2><p class="sub">Para cuando el dinero cambia de lugar, por ejemplo cuando consignas efectivo en Nequi.</p>
+    <div class="campo"><label>Valor</label><input class="dinero" id="v" inputmode="numeric" placeholder="0" autofocus></div>
+    <div class="fila"><div class="campo"><label>Sale de</label><select id="de">${METODOS.map(x => `<option>${x}</option>`).join("")}</select></div>
+    <div class="campo"><label>Entra a</label><select id="a">${METODOS.map((x, i) => `<option ${i === 1 ? "selected" : ""}>${x}</option>`).join("")}</select></div></div>
+    <div class="campo"><label>Nota (opcional)</label><input id="n" placeholder="Ej. Consignación en Nequi"></div>
+    <div class="acc"><button class="btn sec" onclick="cerrarModal()">Cancelar</button><button class="btn" id="ok">Guardar traslado</button></div>`);
+  campoDinero(m.querySelector("#v"));
+  m.querySelector("#ok").onclick = async () => {
+    const v = num(m.querySelector("#v").value), de = m.querySelector("#de").value, a = m.querySelector("#a").value;
+    if (!v) return toast("Escribe el valor"); if (de === a) return toast("Elige dos lugares distintos");
+    await guardarMov({id: uid(), tipo: "traslado", ts: Date.now(), fecha: S.jornada.fecha, jornada: S.jornada.id, desde: de, hacia: a, monto: v, nota: m.querySelector("#n").value.trim(), anulada: false});
+    cerrarModal(); toast("Traslado registrado"); render();
+  };
+}
+function vGastos() {
+  const desde = hoy(new Date(Date.now() - 29 * 864e5));
+  const gs = MOVS.filter(m => m.tipo === "gasto" && m.fecha >= desde).sort((a, b) => b.ts - a.ts);
+  const hoyG = gs.filter(m => !m.anulada && m.fecha === (S.jornada?.fecha || hoy()));
+  const val = gs.filter(m => !m.anulada);
+  const porCat = {}; val.forEach(m => porCat[m.categoria] = (porCat[m.categoria] || 0) + m.monto);
+  const max = Math.max(1, ...Object.values(porCat));
+  cabecera("Gastos", "Últimos 30 días");
+  $("#vista").innerHTML = `<div class="fila" style="margin-bottom:18px"><button class="btn grande" onclick="nuevoGasto()">− Registrar gasto</button></div>
+    <div class="grid-res"><div class="tarj kpi"><div class="l">Gastos de hoy</div><div class="v">${fmt(sumar(hoyG, m => m.monto))}</div><div class="n">${pl(hoyG.length, "registro", "registros")}</div></div>
+      <div class="tarj kpi"><div class="l">Últimos 30 días</div><div class="v">${fmt(sumar(val, m => m.monto))}</div><div class="n">${pl(val.length, "registro", "registros")}</div></div></div>
+    <div class="dos"><div class="tarj"><h3>Por categoría</h3>${Object.keys(porCat).length ? `<table>${Object.entries(porCat).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<tr><td>${esc(k)}</td><td style="width:40%"><div class="barra"><i style="width:${v / max * 100}%"></i></div></td><td class="n">${fmt(v)}</td></tr>`).join("")}</table>` : `<div class="vacio">Sin gastos todavía.</div>`}</div>
+    <div class="tarj"><h3>Registros</h3><div class="lista">${gs.slice(0, 60).map(filaMov).join("") || `<div class="vacio">Sin gastos todavía.</div>`}</div></div></div>`;
+  $("#vista").querySelectorAll(".mov").forEach(b => b.onclick = () => detalleMov(MOVS.find(m => m.id === b.dataset.id)));
+}
+
+/* ================= CAJA (resumen y cierre) ================= */
+function tablaMetodos(r) {
+  const fila = (t, k, signo = "") => `<tr><td>${t}</td>${METODOS.map(x => `<td class="n">${r[x][k] ? signo + fmt(r[x][k]) : "—"}</td>`).join("")}</tr>`;
+  return `<table><tr><th></th>${METODOS.map(x => `<th class="n">${ICONO_METODO[x]} ${x}</th>`).join("")}</tr>
+    ${fila("Base inicial", "base")}${fila("Ventas", "ventas", "+")}${fila("Ingresos extra", "ingresos", "+")}${fila("Gastos", "egresos", "−")}${fila("Traslados que entran", "entra", "+")}${fila("Traslados que salen", "sale", "−")}
+    <tr class="tot"><td>Debe haber</td>${METODOS.map(x => `<td class="n">${fmt(r[x].esperado)}</td>`).join("")}</tr></table>`;
+}
+function vCaja() {
+  const j = S.jornada;
+  cabecera("Caja", j ? `${fechaLarga(j.fecha)} · abierta a las ${hora(j.apertura)}` : "Sin caja abierta");
+  let h = "";
+  if (j) {
+    const R = resumenJornada(j.id, j.base); const r = R.porMetodo;
+    h += `<div class="grid-res">
+      <div class="tarj kpi"><div class="l">Ventas del día</div><div class="v">${fmt(R.ventasTotal)}</div><div class="n">${pl(R.nCuentas, "cuenta cobrada", "cuentas cobradas")}</div></div>
+      <div class="tarj kpi"><div class="l">Gastos del día</div><div class="v">${fmt(R.gastosTotal)}</div></div>
+      <div class="tarj kpi"><div class="l">💵 Efectivo en caja</div><div class="v">${fmt(r.Efectivo.esperado)}</div><div class="n">Incluye base de ${fmt(j.base)}</div></div>
+      <div class="tarj kpi"><div class="l">📱 Recibido en Nequi</div><div class="v">${fmt(r.Nequi.esperado)}</div></div>
+      ${r.Tarjeta.esperado ? `<div class="tarj kpi"><div class="l">💳 Tarjeta</div><div class="v">${fmt(r.Tarjeta.esperado)}</div></div>` : ""}</div>
+      <div class="tarj" style="margin-bottom:18px"><h3>¿Dónde está el dinero?</h3>${tablaMetodos(r)}</div>
+      <div class="fila"><button class="btn sec" onclick="nuevoTraslado()">⇄ Trasladar dinero</button><button class="btn sec" onclick="nuevoIngreso()">+ Ingreso extra</button><button class="btn oro grande" onclick="cerrarCaja()">Hacer cierre de caja</button></div>`;
+  } else h += `<div class="aviso"><p><b>No hay caja abierta.</b> Ábrela al iniciar el día con la base de efectivo.</p><button class="btn oro" onclick="abrirCaja()">Abrir caja</button></div>`;
+  h += `<div class="seccion-t">Cierres anteriores</div><div class="lista">${CIERRES.slice().sort((a, b) => b.cierre - a.cierre).slice(0, 40).map(c => `<button class="mov" data-c="${c.id}"><span class="ic v">✓</span><div><div class="t1">${fechaLarga(c.fecha)}</div><div class="t2">${pl(c.nCuentas, "cuenta", "cuentas")} · gastos ${fmt(c.gastosTotal)}${c.diferencia ? ` · diferencia ${c.diferencia > 0 ? "+" : "−"}${fmt(Math.abs(c.diferencia))}` : " · cuadró"}</div></div><div class="m">${fmt(c.ventasTotal)}<small>ventas</small></div></button>`).join("") || `<div class="vacio">Aún no hay cierres.</div>`}</div>`;
+  $("#vista").innerHTML = h;
+  $("#vista").querySelectorAll("[data-c]").forEach(b => b.onclick = () => verCierre(CIERRES.find(c => c.id === b.dataset.c)));
+}
+function cerrarCaja() {
+  const j = S.jornada; const R = resumenJornada(j.id, j.base); const r = R.porMetodo;
+  const abiertas = Object.keys(S.cuentas).filter(k => S.cuentas[k].items.length);
+  const m = modal(`<h2>Cierre de caja</h2><p class="sub">${fechaLarga(j.fecha)}. Cuenta el efectivo y confirma los demás saldos.</p>
+    ${abiertas.length ? `<div class="aviso"><p>Hay ${abiertas.length} ${abiertas.length === 1 ? "mesa abierta" : "mesas abiertas"} (${abiertas.map(esc).join(", ")}). Se quedarán abiertas para la próxima caja.</p></div>` : ""}
+    <div class="grande-total"><div class="l">Efectivo que debe haber</div><div class="v">${fmt(r.Efectivo.esperado)}</div></div>
+    <div class="campo"><label>💵 Efectivo contado</label><input class="dinero" id="cont" inputmode="numeric" placeholder="0" autofocus></div>
+    <div class="cambio" id="dif"><span>Escribe lo que contaste</span><span></span></div>
+    <div class="campo" style="margin-top:14px"><label>📱 Nequi · debería haber ${fmt(r.Nequi.esperado)}</label><input class="dinero" id="neq" inputmode="numeric" placeholder="${r.Nequi.esperado.toLocaleString("es-CO")}"></div>
+    <div class="campo"><label>Efectivo que se deja como base para mañana</label><input class="dinero" id="base" inputmode="numeric" placeholder="0"></div>
+    <div class="campo"><label>Nota (opcional)</label><textarea id="nota" placeholder="Algo que deba saberse de este día"></textarea></div>
+    <div class="acc"><button class="btn sec" onclick="cerrarModal()">Cancelar</button><button class="btn oro" id="ok" disabled>Cerrar caja</button></div>`);
+  ["#cont", "#neq", "#base"].forEach(s => campoDinero(m.querySelector(s)));
+  const cont = m.querySelector("#cont");
+  cont.addEventListener("cambio", () => {
+    const d = num(cont.value) - r.Efectivo.esperado; const el = m.querySelector("#dif");
+    m.querySelector("#ok").disabled = cont.value === "";
+    el.className = "cambio" + (d ? " falta" : "");
+    el.innerHTML = d === 0 ? `<span>La caja cuadra</span><span>✓</span>` : `<span>${d > 0 ? "Sobra" : "Falta"}</span><span>${fmt(Math.abs(d))}</span>`;
+  });
+  m.querySelector("#ok").onclick = async () => {
+    const contado = num(cont.value), neq = m.querySelector("#neq").value === "" ? r.Nequi.esperado : num(m.querySelector("#neq").value);
+    const c = {id: uid(), jornada: j.id, fecha: j.fecha, apertura: j.apertura, cierre: Date.now(), base: j.base, porMetodo: r,
+      ventasTotal: R.ventasTotal, gastosTotal: R.gastosTotal, nCuentas: R.nCuentas, contadoEfectivo: contado, diferencia: contado - r.Efectivo.esperado,
+      nequiConfirmado: neq, diferenciaNequi: neq - r.Nequi.esperado, baseManana: num(m.querySelector("#base").value), nota: m.querySelector("#nota").value.trim()};
+    CIERRES.push(c); await DB.poner("cierres", c);
+    S.baseSugerida = c.baseManana; S.jornada = null; await guardar();
+    cerrarModal(); toast("Caja cerrada"); render(); verCierre(c);
+  };
+}
+function verCierre(c) {
+  modal(`<h2>Cierre del ${fechaCorta(c.fecha)}</h2><p class="sub">${fechaLarga(c.fecha)} · de ${hora(c.apertura)} a ${hora(c.cierre)}</p>
+    <div class="grid-res" style="grid-template-columns:1fr 1fr"><div class="tarj kpi"><div class="l">Ventas</div><div class="v">${fmt(c.ventasTotal)}</div><div class="n">${pl(c.nCuentas, "cuenta", "cuentas")}</div></div><div class="tarj kpi"><div class="l">Gastos</div><div class="v">${fmt(c.gastosTotal)}</div></div></div>
+    ${tablaMetodos(c.porMetodo)}
+    <table style="margin-top:14px"><tr><td>Efectivo contado</td><td class="n">${fmt(c.contadoEfectivo)}</td></tr><tr><td>Diferencia en efectivo</td><td class="n" style="color:${c.diferencia ? "var(--rojo)" : "var(--verde)"}">${c.diferencia ? (c.diferencia > 0 ? "Sobran " : "Faltan ") + fmt(Math.abs(c.diferencia)) : "Cuadró"}</td></tr>
+    <tr><td>Nequi confirmado</td><td class="n">${fmt(c.nequiConfirmado)}${c.diferenciaNequi ? ` <span style="color:var(--rojo)">(${c.diferenciaNequi > 0 ? "+" : "−"}${fmt(Math.abs(c.diferenciaNequi))})</span>` : ""}</td></tr>
+    <tr><td>Base para el día siguiente</td><td class="n">${fmt(c.baseManana)}</td></tr></table>
+    ${c.nota ? `<p style="margin-top:12px"><b>Nota:</b> ${esc(c.nota)}</p>` : ""}
+    <div class="acc"><button class="btn sec" onclick="cerrarModal()">Listo</button></div>`);
+}
+
+/* ================= REPORTES ================= */
+function rango(k) {
+  const d = new Date(); const H = hoy(d);
+  if (k === "hoy") return [H, H];
+  if (k === "ayer") { const a = hoy(new Date(Date.now() - 864e5)); return [a, a]; }
+  if (k === "semana") { const x = new Date(d); x.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return [hoy(x), H]; }
+  if (k === "mes") return [hoy(new Date(d.getFullYear(), d.getMonth(), 1)), H];
+  if (k === "mesant") return [hoy(new Date(d.getFullYear(), d.getMonth() - 1, 1)), hoy(new Date(d.getFullYear(), d.getMonth(), 0))];
+  return [repDesde, repHasta];
+}
+function vReportes() {
+  const [a, b] = rango(rangoRep);
+  const ms = MOVS.filter(m => !m.anulada && m.fecha >= a && m.fecha <= b);
+  const ventas = ms.filter(m => m.tipo === "venta"), gastos = ms.filter(m => m.tipo === "gasto");
+  const tv = sumar(ventas, m => m.total), tg = sumar(gastos, m => m.monto);
+  const porMet = {}; METODOS.forEach(x => porMet[x] = 0); ventas.forEach(v => v.pagos.forEach(p => porMet[p.metodo] = (porMet[p.metodo] || 0) + p.monto));
+  const porCat = {}; gastos.forEach(g => porCat[g.categoria] = (porCat[g.categoria] || 0) + g.monto);
+  const prods = {}; ventas.forEach(v => v.items.forEach(i => { const k = i.grupo + " · " + i.nombre; prods[k] ||= {n: i.nombre, g: i.grupo, c: 0, v: 0}; prods[k].c += i.cant; prods[k].v += i.cant * i.precio; }));
+  const top = Object.values(prods).sort((x, y) => y.v - x.v).slice(0, 15);
+  const porDia = {}; ventas.forEach(v => porDia[v.fecha] = (porDia[v.fecha] || 0) + v.total);
+  const maxM = Math.max(1, ...Object.values(porMet)), maxC = Math.max(1, ...Object.values(porCat)), maxP = Math.max(1, ...top.map(p => p.v)), maxD = Math.max(1, ...Object.values(porDia));
+  cabecera("Reportes", a === b ? fechaLarga(a) : `Del ${fechaCorta(a)} al ${fechaCorta(b)}`);
+  $("#vista").innerHTML = `<div class="filtros">${[["hoy", "Hoy"], ["ayer", "Ayer"], ["semana", "Esta semana"], ["mes", "Este mes"], ["mesant", "Mes anterior"], ["libre", "Elegir fechas"]].map(([k, t]) => `<button class="chip ${rangoRep === k ? "on" : ""}" data-r="${k}">${t}</button>`).join("")}</div>
+    ${rangoRep === "libre" ? `<div class="fila" style="margin-bottom:16px;max-width:520px"><div class="campo"><label>Desde</label><input type="date" id="d1" value="${repDesde}"></div><div class="campo"><label>Hasta</label><input type="date" id="d2" value="${repHasta}"></div></div>` : ""}
+    <div class="grid-res">
+      <div class="tarj kpi"><div class="l">Ventas</div><div class="v">${fmt(tv)}</div><div class="n">${pl(ventas.length, "cuenta", "cuentas")}</div></div>
+      <div class="tarj kpi"><div class="l">Gastos</div><div class="v">${fmt(tg)}</div><div class="n">${pl(gastos.length, "registro", "registros")}</div></div>
+      <div class="tarj kpi"><div class="l">Resultado (ventas − gastos)</div><div class="v" style="color:${tv - tg >= 0 ? "var(--verde)" : "var(--rojo)"}">${fmt(tv - tg)}</div></div>
+      <div class="tarj kpi"><div class="l">Cuenta promedio</div><div class="v">${fmt(ventas.length ? tv / ventas.length : 0)}</div></div></div>
+    <div class="dos">
+      <div class="tarj"><h3>Ventas por medio de pago</h3><table>${Object.entries(porMet).map(([k, v]) => `<tr><td>${ICONO_METODO[k] || ""} ${k}</td><td style="width:45%"><div class="barra"><i style="width:${v / maxM * 100}%"></i></div></td><td class="n">${fmt(v)}</td></tr>`).join("")}</table></div>
+      <div class="tarj"><h3>Gastos por categoría</h3>${Object.keys(porCat).length ? `<table>${Object.entries(porCat).sort((x, y) => y[1] - x[1]).map(([k, v]) => `<tr><td>${esc(k)}</td><td style="width:40%"><div class="barra"><i style="width:${v / maxC * 100}%"></i></div></td><td class="n">${fmt(v)}</td></tr>`).join("")}</table>` : `<div class="vacio">Sin gastos en este periodo.</div>`}</div>
+      <div class="tarj"><h3>Productos más vendidos</h3>${top.length ? `<table><tr><th>Producto</th><th class="n">Cant.</th><th class="n">Valor</th></tr>${top.map(p => `<tr><td>${esc(p.n)}<div class="mini">${esc(p.g)}</div><div class="barra" style="margin-top:4px;height:6px"><i style="width:${p.v / maxP * 100}%"></i></div></td><td class="n">${p.c}</td><td class="n">${fmt(p.v)}</td></tr>`).join("")}</table>` : `<div class="vacio">Sin ventas en este periodo.</div>`}</div>
+      <div class="tarj"><h3>Ventas por día</h3>${Object.keys(porDia).length ? `<table>${Object.entries(porDia).sort().reverse().map(([k, v]) => `<tr><td>${fechaCorta(k)}</td><td style="width:50%"><div class="barra"><i style="width:${v / maxD * 100}%"></i></div></td><td class="n">${fmt(v)}</td></tr>`).join("")}</table>` : `<div class="vacio">Sin ventas en este periodo.</div>`}</div>
+    </div>
+    <div class="fila" style="margin-top:18px;max-width:520px"><button class="btn sec" onclick="exportarCSV('${a}','${b}')">Exportar este periodo (Excel)</button></div>`;
+  $("#vista").querySelectorAll("[data-r]").forEach(x => x.onclick = () => { rangoRep = x.dataset.r; vReportes(); });
+  const d1 = $("#d1"), d2 = $("#d2");
+  if (d1) { d1.onchange = () => { repDesde = d1.value; vReportes(); }; d2.onchange = () => { repHasta = d2.value; vReportes(); }; }
+}
+
+/* ================= AJUSTES ================= */
+function vAjustes() {
+  cabecera("Ajustes", "Mesas, productos y copias de seguridad");
+  const secs = Object.keys(SECCIONES);
+  $("#vista").innerHTML = `<div class="dos">
+    <div class="tarj"><h3>Mesas</h3><div id="lm">${S.mesas.map((x, i) => `<div class="fila" style="margin-bottom:8px"><input class="buscar" style="margin:0" data-mi="${i}" value="${esc(x)}"><button class="btn peligro" style="flex:none" data-del="${i}">Quitar</button></div>`).join("")}</div>
+      <button class="btn sec bloque" id="addm" style="margin-top:6px">+ Agregar mesa</button></div>
+    <div class="tarj"><h3>Copias de seguridad</h3><p class="mini" style="margin-top:0">Los datos se guardan solo en este iPad. Haz una copia cada semana y guárdala en Archivos, iCloud o envíatela por WhatsApp o correo.</p>
+      <div style="display:grid;gap:10px"><button class="btn" onclick="exportarJSON()">Hacer copia de seguridad</button>
+      <button class="btn sec" onclick="exportarCSV('0000-00-00','9999-99-99')">Exportar todos los movimientos (Excel)</button>
+      <label class="btn sec">Restaurar una copia<input type="file" id="imp" accept=".json,application/json" style="display:none"></label></div>
+      <p class="mini" id="persist" style="margin-bottom:0"></p>
+      <p class="mini">Versión ${VERSION}</p></div></div>
+    <div class="tarj" style="margin-top:16px"><h3>Productos y precios</h3><p class="mini" style="margin-top:0">Cambia precios o apaga productos que no se estén vendiendo. Los cambios solo aplican a esta app; las ventas ya registradas no cambian.</p>
+      <div class="cats">${secs.map(s => `<button class="chip ${s === (vAjustes.sec || "cafe") ? "on" : ""}" data-s="${s}">${SECCIONES[s]}</button>`).join("")}</div>
+      <div id="lp"></div><button class="btn sec" id="addp" style="margin-top:12px">+ Agregar producto</button></div>
+    <div class="tarj" style="margin-top:16px"><h3>Zona de cuidado</h3><button class="btn peligro" id="borrar">Borrar todos los datos de este iPad</button></div>`;
+  const sec = vAjustes.sec || "cafe";
+  $("#lp").innerHTML = S.productos.filter(p => p.sec === sec).map(p => `<div class="edit-prod"><div><b style="font-size:15px">${esc(p.nombre)}</b><div class="mini">${esc(p.grupo)}</div></div>
+    <input inputmode="numeric" data-pp="${p.id}" value="${p.precio == null ? "" : p.precio.toLocaleString("es-CO")}" placeholder="A mano"><button class="interr ${p.activo ? "on" : ""}" data-pa="${p.id}" aria-label="Activo"></button></div>`).join("") || `<div class="vacio">Sin productos en esta sección.</div>`;
+  $("#vista").querySelectorAll("[data-s]").forEach(b => b.onclick = () => { vAjustes.sec = b.dataset.s; vAjustes(); });
+  $("#vista").querySelectorAll("[data-pp]").forEach(i => { campoDinero(i); i.addEventListener("change", () => { const p = S.productos.find(x => x.id === i.dataset.pp); p.precio = i.value === "" ? null : num(i.value); guardar(); toast("Precio actualizado"); }); });
+  $("#vista").querySelectorAll("[data-pa]").forEach(b => b.onclick = () => { const p = S.productos.find(x => x.id === b.dataset.pa); p.activo = !p.activo; b.classList.toggle("on", p.activo); guardar(); });
+  $("#vista").querySelectorAll("[data-mi]").forEach(i => i.addEventListener("change", () => {
+    const viejo = S.mesas[+i.dataset.mi], nuevo = i.value.trim(); if (!nuevo || S.mesas.includes(nuevo)) { i.value = viejo; return toast("Ese nombre ya existe"); }
+    S.mesas[+i.dataset.mi] = nuevo; if (S.cuentas[viejo]) { S.cuentas[nuevo] = S.cuentas[viejo]; delete S.cuentas[viejo]; } guardar(); toast("Mesa renombrada");
+  }));
+  $("#vista").querySelectorAll("[data-del]").forEach(b => b.onclick = async () => {
+    const nm = S.mesas[+b.dataset.del]; if (S.cuentas[nm]?.items.length) return toast("Esa mesa tiene una cuenta abierta");
+    if (!(await confirmar(`¿Quitar ${esc(nm)}?`, "Las ventas ya registradas de esta mesa se conservan.", "Quitar"))) return;
+    S.mesas.splice(+b.dataset.del, 1); await guardar(); vAjustes();
+  });
+  $("#addm").onclick = async () => { let n = S.mesas.length + 1, nm; do nm = "Mesa " + n++; while (S.mesas.includes(nm)); S.mesas.push(nm); await guardar(); vAjustes(); };
+  $("#addp").onclick = () => {
+    const m = modal(`<h2>Agregar producto</h2><p class="sub">Aparecerá en ${SECCIONES[sec]}.</p>
+      <div class="campo"><label>Nombre</label><input id="n" autofocus></div><div class="campo"><label>Grupo</label><input id="g" placeholder="Ej. Desayunos" value="${esc(S.productos.find(p => p.sec === sec)?.grupo || "")}"></div>
+      <div class="campo"><label>Precio (vacío = se escribe al vender)</label><input class="dinero" id="p" inputmode="numeric"></div>
+      <div class="acc"><button class="btn sec" onclick="cerrarModal()">Cancelar</button><button class="btn" id="ok">Agregar</button></div>`);
+    campoDinero(m.querySelector("#p"));
+    m.querySelector("#ok").onclick = async () => { const n = m.querySelector("#n").value.trim(), g = m.querySelector("#g").value.trim() || SECCIONES[sec]; if (!n) return;
+      S.productos.push({id: uid(), sec, grupo: g, nombre: n, precio: m.querySelector("#p").value ? num(m.querySelector("#p").value) : null, activo: true}); await guardar(); cerrarModal(); vAjustes(); toast("Producto agregado"); };
+  };
+  $("#imp").onchange = e => importarJSON(e.target.files[0]);
+  $("#borrar").onclick = async () => {
+    if (!(await confirmar("¿Borrar todos los datos?", "Se eliminan ventas, gastos, cierres y ajustes de este iPad. Esto no se puede deshacer. Haz una copia de seguridad antes.", "Borrar todo"))) return;
+    if (!(await confirmar("¿Seguro?", "Última confirmación: se borrará todo.", "Sí, borrar todo"))) return;
+    await DB.vaciar(); S = estadoInicial(); MOVS = []; CIERRES = []; await guardar(); toast("Datos borrados"); ir("mesas");
+  };
+  if (navigator.storage?.persisted) navigator.storage.persisted().then(p => { const el = $("#persist"); if (el) el.textContent = p ? "Almacenamiento protegido: el iPad no borrará estos datos por falta de espacio." : "Consejo: instala la app en la pantalla de inicio para que los datos queden protegidos."; });
+}
+
+/* ================= exportar / importar ================= */
+async function entregarArchivo(nombre, contenido, tipo) {
+  const blob = new Blob([contenido], {type: tipo});
+  const file = new File([blob], nombre, {type: tipo});
+  if (navigator.canShare && navigator.canShare({files: [file]})) { try { await navigator.share({files: [file], title: nombre}); return; } catch (e) { if (e.name === "AbortError") return; } }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = nombre; document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+}
+function exportarJSON() {
+  const datos = {app: "caja-andino", version: VERSION, exportado: new Date().toISOString(), estado: S, movimientos: MOVS, cierres: CIERRES};
+  entregarArchivo(`Caja-Andino-respaldo-${hoy()}.json`, JSON.stringify(datos), "application/json");
+  S.ultimoRespaldo = Date.now(); guardar();
+}
+function exportarCSV(a, b) {
+  const q = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+  const filas = [["Fecha", "Hora", "Tipo", "Mesa / Concepto", "Detalle", "Categoría", "Medio de pago", "Valor", "Estado"]];
+  MOVS.filter(m => m.fecha >= a && m.fecha <= b).sort((x, y) => x.ts - y.ts).forEach(m => {
+    const est = m.anulada ? "Anulado" : "";
+    if (m.tipo === "venta") m.pagos.forEach(p => filas.push([m.fecha, hora(m.ts), "Venta", m.mesa, m.items.map(i => `${i.cant}x ${i.nombre}`).join(", "), "", p.metodo, p.monto, est]));
+    if (m.tipo === "gasto") filas.push([m.fecha, hora(m.ts), "Gasto", m.concepto, m.nota || "", m.categoria, m.metodo, -m.monto, est]);
+    if (m.tipo === "ingreso") filas.push([m.fecha, hora(m.ts), "Ingreso extra", m.concepto, "", "", m.metodo, m.monto, est]);
+    if (m.tipo === "traslado") filas.push([m.fecha, hora(m.ts), "Traslado", `${m.desde} → ${m.hacia}`, m.nota || "", "", "", m.monto, est]);
+  });
+  entregarArchivo(`Caja-Andino-movimientos-${a === "0000-00-00" ? "todo" : a + "_a_" + b}.csv`, "﻿" + filas.map(f => f.map(q).join(";")).join("\r\n"), "text/csv");
+}
+async function importarJSON(f) {
+  if (!f) return;
+  try {
+    const d = JSON.parse(await f.text());
+    if (d.app !== "caja-andino" || !d.estado) return toast("Ese archivo no es una copia de la Caja Andino");
+    if (!(await confirmar("¿Restaurar esta copia?", `Copia del ${new Date(d.exportado).toLocaleString("es-CO")}, con ${d.movimientos.length} movimientos. Reemplaza los datos actuales de este iPad.`, "Restaurar"))) return;
+    await DB.vaciar(); S = d.estado; MOVS = d.movimientos; CIERRES = d.cierres || [];
+    await guardar(); for (const m of MOVS) await DB.poner("movs", m); for (const c of CIERRES) await DB.poner("cierres", c);
+    toast("Copia restaurada"); ir("mesas");
+  } catch (e) { toast("No se pudo leer el archivo"); }
+}
+
+/* ================= arranque ================= */
+(async function () {
+  await DB.abrir();
+  S = await DB.leer("estado");
+  if (!S) { S = estadoInicial(); await guardar(); }
+  // productos nuevos de la carta que no estén todavía
+  for (const p of PRODUCTOS_INICIALES) if (!S.productos.some(x => x.id === p.id)) S.productos.push({...p, activo: true});
+  MOVS = await DB.todos("movs"); CIERRES = await DB.todos("cierres");
+  if (navigator.storage?.persist) navigator.storage.persist().catch(() => {});
+  render();
+  if (!S.jornada) abrirCaja();
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) navigator.serviceWorker.register("sw.js").catch(() => {});
+})();
+</script>
+</body>
+</html>
