@@ -181,7 +181,7 @@ tr.tot td{font-weight:750;border-bottom:0;border-top:1.5px solid var(--linea)}
 </main>
 <script>
 "use strict";
-const VERSION = "1.0.4";
+const VERSION = "1.0.5";
 const PRODUCTOS_INICIALES = [{"id": "cafe-cafes-de-la-casa-cafe-andino", "sec": "cafe", "grupo": "Cafés de la casa", "nombre": "Café Andino", "precio": 10000}, {"id": "cafe-cafes-de-la-casa-americano", "sec": "cafe", "grupo": "Cafés de la casa", "nombre": "Americano", "precio": 4500}, {"id": "cafe-cafes-de-la-casa-latte", "sec": "cafe", "grupo": "Cafés de la casa", "nombre": "Latte", "precio": 6000}, {"id": "cafe-cafes-de-la-casa-cafe-crema", "sec": "cafe", "grupo": "Cafés de la casa", "nombre": "Café crema", "precio": 8000}, {"id": "cafe-cafes-de-la-casa-carajillo", "sec": "cafe", "grupo": "Cafés de la casa", "nombre": "Carajillo", "precio": 8000}, {"id": "cafe-cafes-de-la-casa-capuchino", "sec": "cafe", "grupo": "Cafés de la casa", "nombre": "Capuchino", "precio": 10000}, {"id": "cafe-cafes-de-la-casa-mocaccino", "sec": "cafe", "grupo": "Cafés de la casa", "nombre": "Mocaccino", "precio": 10000}, {"id": "cafe-cafes-de-la-casa-cafe-vienes", "sec": "cafe", "grupo": "Cafés de la casa", "nombre": "Café vienés", "precio": 12000}, {"id": "cafe-tes-y-lattes-chai-latte-tradicional", "sec": "cafe", "grupo": "Tés y lattes", "nombre": "Chai latte tradicional", "precio": 9000}, {"id": "cafe-tes-y-lattes-te-matcha", "sec": "cafe", "grupo": "Tés y lattes", "nombre": "Té matcha", "precio": 10000}, {"id": "cafe-tes-y-lattes-leche-dorada", "sec": "cafe", "grupo": "Tés y lattes", "nombre": "Leche dorada", "precio": 10000}, {"id": "cafe-tes-y-lattes-leche-con-brandy", "sec": "cafe", "grupo": "Tés y lattes", "nombre": "Leche con brandy", "precio": 7000}, {"id": "cafe-cafe-con-helado-affogato", "sec": "cafe", "grupo": "Café con helado", "nombre": "Affogato", "precio": 12000}, {"id": "cafe-cafe-con-helado-expreso-con-helado", "sec": "cafe", "grupo": "Café con helado", "nombre": "Expreso con helado", "precio": 10000}, {"id": "cafe-cafe-con-helado-expreso-ferrero-latte", "sec": "cafe", "grupo": "Café con helado", "nombre": "Expreso Ferrero latte", "precio": 10000}, {"id": "cafe-otras-bebidas-calientes-avena-caliente", "sec": "cafe", "grupo": "Otras bebidas calientes", "nombre": "Avena caliente", "precio": 7000}, {"id": "cafe-otras-bebidas-calientes-chocolate-caliente", "sec": "cafe", "grupo": "Otras bebidas calientes", "nombre": "Chocolate caliente", "precio": 8000}, {"id": "cafe-otras-bebidas-calientes-milo-caliente", "sec": "cafe", "grupo": "Otras bebidas calientes", "nombre": "Milo caliente", "precio": 8000}, {"id": "cafe-otras-bebidas-calientes-migao-de-la-abuela", "sec": "cafe", "grupo": "Otras bebidas calientes", "nombre": "Migao de la abuela", "precio": 20000}, {"id": "cafe-aromaticas-hierbabuena", "sec": "cafe", "grupo": "Aromáticas", "nombre": "Hierbabuena", "precio": 4000}, {"id": "cafe-aromaticas-jengibre-limon-y-panela", "sec": "cafe", "grupo": "Aromáticas", "nombre": "Jengibre, limón y panela", "precio": 4000}, {"id": "cafe-aromaticas-panela", "sec": "cafe", "grupo": "Aromáticas", "nombre": "Panela", "precio": 4000}, {"id": "cafe-aromaticas-tisana", "sec": "cafe", "grupo": "Aromáticas", "nombre": "Tisana", "precio": 4000}, {"id": "cafe-aromaticas-aromatica-de-frutos", "sec": "cafe", "grupo": "Aromáticas", "nombre": "Aromática de frutos", "precio": 8000}, {"id": "frios-nevados-nevado-de-arequipe", "sec": "frios", "grupo": "Nevados", "nombre": "Nevado de arequipe", "precio": 13000}, {"id": "frios-nevados-nevado-de-oreo", "sec": "frios", "grupo": "Nevados", "nombre": "Nevado de Oreo", "precio": 13000}, {"id": "frios-frappes-cafe", "sec": "frios", "grupo": "Frappés", "nombre": "Café", "precio": 13000}, {"id": "frios-frappes-capuchino", "sec": "frios", "grupo": "Frappés", "nombre": "Capuchino", "precio": 13000}, {"id": "frios-frappes-mocaccino", "sec": "frios", "grupo": "Frappés", "nombre": "Mocaccino", "precio": 13000}, {"id": "frios-frappes-milo", "sec": "frios", "grupo": "Frappés", "nombre": "Milo", "precio": 13000}, {"id": "frios-malteadas-vainilla", "sec": "frios", "grupo": "Malteadas", "nombre": "Vainilla", "precio": 12000}, {"id": "frios-malteadas-chocolate", "sec": "frios", "grupo": "Malteadas", "nombre": "Chocolate", "precio": 12000}, {"id": "frios-malteadas-capuchino", "sec": "frios", "grupo": "Malteadas", "nombre": "Capuchino", "precio": 12000}, {"id": "frios-malteadas-frutos-rojos", "sec": "frios", "grupo": "Malteadas", "nombre": "Frutos rojos", "precio": 12000}, {"id": "frios-malteadas-maracuya", "sec": "frios", "grupo": "Malteadas", "nombre": "Maracuyá", "precio": 12000}, {"id": "frios-malteadas-maracumango", "sec": "frios", "grupo": "Malteadas", "nombre": "Maracumango", "precio": 12000}, {"id": "frios-granizados-cafe", "sec": "frios", "grupo": "Granizados", "nombre": "Café", "precio": 10000}, {"id": "frios-granizados-hierbabuena", "sec": "frios", "grupo": "Granizados", "nombre": "Hierbabuena", "precio": 10000}, {"id": "frios-granizados-hierbabuena-y-limon", "sec": "frios", "grupo": "Granizados", "nombre": "Hierbabuena y limón", "precio": 10000}, {"id": "frios-granizados-cereza-y-limon", "sec": "frios", "grupo": "Granizados", "nombre": "Cereza y limón", "precio": 10000}, {"id": "frios-granizados-mandarina", "sec": "frios", "grupo": "Granizados", "nombre": "Mandarina", "precio": 10000}, {"id": "frios-granizados-maracuya", "sec": "frios", "grupo": "Granizados", "nombre": "Maracuyá", "precio": 10000}, {"id": "frios-granizados-maracumango", "sec": "frios", "grupo": "Granizados", "nombre": "Maracumango", "precio": 10000}, {"id": "frios-granizados-mango-biche", "sec": "frios", "grupo": "Granizados", "nombre": "Mango biche", "precio": 10000}, {"id": "frios-jugos-y-limonadas-jugos-naturales", "sec": "frios", "grupo": "Jugos y limonadas", "nombre": "Jugos naturales", "precio": 7000}, {"id": "frios-jugos-y-limonadas-limonada-natural", "sec": "frios", "grupo": "Jugos y limonadas", "nombre": "Limonada natural", "precio": 7000}, {"id": "frios-jugos-y-limonadas-limonada-de-hierbabuena", "sec": "frios", "grupo": "Jugos y limonadas", "nombre": "Limonada de hierbabuena", "precio": 7000}, {"id": "frios-jugos-y-limonadas-limonada-de-coco", "sec": "frios", "grupo": "Jugos y limonadas", "nombre": "Limonada de coco", "precio": 8000}, {"id": "frios-jugos-y-limonadas-limonada-de-jamaica", "sec": "frios", "grupo": "Jugos y limonadas", "nombre": "Limonada de Jamaica", "precio": 8000}, {"id": "frios-jugos-y-limonadas-milo-frio", "sec": "frios", "grupo": "Jugos y limonadas", "nombre": "Milo frío", "precio": 7000}, {"id": "frios-sodas-soda-con-limon", "sec": "frios", "grupo": "Sodas", "nombre": "Soda con limón", "precio": 6000}, {"id": "frios-sodas-soda-de-hierbabuena", "sec": "frios", "grupo": "Sodas", "nombre": "Soda de hierbabuena", "precio": 6000}, {"id": "frios-sodas-soda-andino-de-tamarindo", "sec": "frios", "grupo": "Sodas", "nombre": "Soda Andino de tamarindo", "precio": 10000}, {"id": "frios-sodas-soda-de-frutos-rojos", "sec": "frios", "grupo": "Sodas", "nombre": "Soda de frutos rojos", "precio": 12000}, {"id": "frios-sodas-soda-de-frutos-amarillos", "sec": "frios", "grupo": "Sodas", "nombre": "Soda de frutos amarillos", "precio": 12000}, {"id": "frios-sodas-soda-de-frutos-verdes", "sec": "frios", "grupo": "Sodas", "nombre": "Soda de frutos verdes", "precio": 12000}, {"id": "comer-sandwiches-andino-pollo", "sec": "comer", "grupo": "Sándwiches Andino", "nombre": "Sándwich Pollo", "precio": 18000}, {"id": "comer-sandwiches-andino-especial", "sec": "comer", "grupo": "Sándwiches Andino", "nombre": "Sándwich Especial", "precio": 20000}, {"id": "comer-sandwiches-andino-supremo", "sec": "comer", "grupo": "Sándwiches Andino", "nombre": "Sándwich Supremo", "precio": 25000}, {"id": "comer-sandwiches-andino-arabe", "sec": "comer", "grupo": "Sándwiches Andino", "nombre": "Sándwich Árabe", "precio": 28000}, {"id": "comer-horneados-empanada-de-pollo-y-jamon", "sec": "comer", "grupo": "Horneados", "nombre": "Empanada de pollo y jamón", "precio": 4000}, {"id": "comer-horneados-empanada-de-arroz-carne-y-huevo", "sec": "comer", "grupo": "Horneados", "nombre": "Empanada de arroz, carne y huevo", "precio": 4000}, {"id": "comer-horneados-pastel-de-pollo", "sec": "comer", "grupo": "Horneados", "nombre": "Pastel de pollo", "precio": 4000}, {"id": "comer-horneados-almojabana", "sec": "comer", "grupo": "Horneados", "nombre": "Almojábana", "precio": null}, {"id": "comer-horneados-pan-de-yuca", "sec": "comer", "grupo": "Horneados", "nombre": "Pan de yuca", "precio": null}, {"id": "comer-horneados-porcion-de-torta", "sec": "comer", "grupo": "Horneados", "nombre": "Porción de torta", "precio": 9000}, {"id": "dulces-helados-cono-de-helado", "sec": "dulces", "grupo": "Helados", "nombre": "Cono de helado", "precio": 4500}, {"id": "dulces-helados-vaso-de-4-onzas", "sec": "dulces", "grupo": "Helados", "nombre": "Vaso de 4 onzas", "precio": 5000}, {"id": "dulces-helados-vaso-de-8-onzas", "sec": "dulces", "grupo": "Helados", "nombre": "Vaso de 8 onzas", "precio": 9000}, {"id": "dulces-helados-brownie-caliente", "sec": "dulces", "grupo": "Helados", "nombre": "Brownie caliente", "precio": 6000}, {"id": "dulces-helados-brownie-con-helado", "sec": "dulces", "grupo": "Helados", "nombre": "Brownie con helado", "precio": 10000}, {"id": "dulces-helados-topping-adicional", "sec": "dulces", "grupo": "Helados", "nombre": "Topping adicional", "precio": 1000}, {"id": "dulces-frutas-fresas-con-chantilly", "sec": "dulces", "grupo": "Frutas", "nombre": "Fresas con chantilly", "precio": 10000}, {"id": "dulces-frutas-ensalada-de-frutas-especial", "sec": "dulces", "grupo": "Frutas", "nombre": "Ensalada de frutas especial", "precio": 15000}, {"id": "dulces-obleas-tradicional", "sec": "dulces", "grupo": "Obleas", "nombre": "Tradicional", "precio": 6000}, {"id": "dulces-obleas-arequipe-y-queso", "sec": "dulces", "grupo": "Obleas", "nombre": "Arequipe y queso", "precio": 8000}, {"id": "dulces-obleas-melocoton", "sec": "dulces", "grupo": "Obleas", "nombre": "Melocotón", "precio": 10000}, {"id": "dulces-postres-brevas-con-arequipe", "sec": "dulces", "grupo": "Postres", "nombre": "Brevas con arequipe", "precio": 3500}, {"id": "dulces-postres-cuajada-con-miel", "sec": "dulces", "grupo": "Postres", "nombre": "Cuajada con miel", "precio": 8000}, {"id": "bar-micheladas-michelada-tradicional", "sec": "bar", "grupo": "Micheladas", "nombre": "Michelada tradicional", "precio": 6000}, {"id": "bar-micheladas-michelada-andina", "sec": "bar", "grupo": "Micheladas", "nombre": "Michelada andina", "precio": 12000}, {"id": "bar-micheladas-michelada-submarina", "sec": "bar", "grupo": "Micheladas", "nombre": "Michelada submarina", "precio": 12000}, {"id": "bar-micheladas-michelada-ardiente", "sec": "bar", "grupo": "Micheladas", "nombre": "Michelada ardiente", "precio": 12000}, {"id": "bar-cervezas-sol", "sec": "bar", "grupo": "Cervezas", "nombre": "Sol", "precio": 5000}, {"id": "bar-cervezas-coronita", "sec": "bar", "grupo": "Cervezas", "nombre": "Coronita", "precio": 5000}, {"id": "bar-cervezas-estrella-galicia", "sec": "bar", "grupo": "Cervezas", "nombre": "Estrella Galicia", "precio": 13000}, {"id": "bar-cervezas-modelo", "sec": "bar", "grupo": "Cervezas", "nombre": "Modelo", "precio": 10000}, {"id": "bar-cervezas-peroni", "sec": "bar", "grupo": "Cervezas", "nombre": "Peroni", "precio": 10000}, {"id": "bar-cervezas-smirnoff", "sec": "bar", "grupo": "Cervezas", "nombre": "Smirnoff", "precio": 12000}, {"id": "bar-licores-aguardiente-1-000-ml", "sec": "bar", "grupo": "Licores", "nombre": "Aguardiente 1.000 ml", "precio": 150000}, {"id": "bar-licores-aguardiente-750-ml", "sec": "bar", "grupo": "Licores", "nombre": "Aguardiente 750 ml", "precio": 100000}, {"id": "bar-licores-ron-caldas-750-ml", "sec": "bar", "grupo": "Licores", "nombre": "Ron Caldas 750 ml", "precio": 100000}, {"id": "bar-licores-smirnoff", "sec": "bar", "grupo": "Licores", "nombre": "Smirnoff", "precio": 100000}, {"id": "bar-licores-buchanan-s-750-ml", "sec": "bar", "grupo": "Licores", "nombre": "Buchanan's 750 ml", "precio": 250000}, {"id": "bar-licores-buchanan-s-master", "sec": "bar", "grupo": "Licores", "nombre": "Buchanan's Master", "precio": 300000}, {"id": "bar-licores-don-julio", "sec": "bar", "grupo": "Licores", "nombre": "Don Julio", "precio": 280000}, {"id": "bar-licores-don-julio-70", "sec": "bar", "grupo": "Licores", "nombre": "Don Julio 70", "precio": 500000}, {"id": "frios-hatsu-te-hatsu", "sec": "bar", "grupo": "Hatsu", "nombre": "Té Hatsu", "precio": 9000}, {"id": "frios-hatsu-soda-hatsu", "sec": "bar", "grupo": "Hatsu", "nombre": "Soda Hatsu", "precio": 9000}, {"id": "frios-gaseosas-y-agua-coca-cola-lata", "sec": "bar", "grupo": "Gaseosas y agua", "nombre": "Coca-Cola lata", "precio": 5000}, {"id": "frios-gaseosas-y-agua-coca-cola-400-ml", "sec": "bar", "grupo": "Gaseosas y agua", "nombre": "Coca-Cola 400 ml", "precio": 5000}, {"id": "frios-gaseosas-y-agua-soda", "sec": "bar", "grupo": "Gaseosas y agua", "nombre": "Soda", "precio": 4000}, {"id": "frios-gaseosas-y-agua-agua-botella-grande", "sec": "bar", "grupo": "Gaseosas y agua", "nombre": "Agua botella grande", "precio": 4000}, {"id": "frios-gaseosas-y-agua-agua-botella-pequena", "sec": "bar", "grupo": "Gaseosas y agua", "nombre": "Agua botella pequeña", "precio": 2000}, {"id": "frios-energizantes-monster", "sec": "bar", "grupo": "Energizantes", "nombre": "Monster", "precio": 10000}, {"id": "frios-energizantes-red-bull", "sec": "bar", "grupo": "Energizantes", "nombre": "Red Bull", "precio": 15000}];
 const SECCIONES = {cafe:"Calientes", frios:"Fríos", comer:"Para comer", dulces:"Dulces", bar:"Bar", otros:"Otros"};
 const METODOS = ["Efectivo", "Nequi", "Tarjeta"];
@@ -240,8 +240,8 @@ function estadoInicial() {
   const mesas = Array.from({length: 15}, (_, i) => "Mesa " + (i + 1)).concat(["Barra", "Para llevar", "Domicilio"]);
   return {mesas, productos: PRODUCTOS_INICIALES.map(p => ({...p, activo: true, precioCarta: p.precio})), cuentas: {}, jornada: null, baseSugerida: 0};
 }
-async function guardar() { await DB.guardarKV("estado", S); }
-async function guardarMov(m) { const i = MOVS.findIndex(x => x.id === m.id); if (i >= 0) MOVS[i] = m; else MOVS.push(m); await DB.poner("movs", m); }
+async function guardar() { await DB.guardarKV("estado", S); programarSync(4000); }
+async function guardarMov(m) { m._rev = (m._rev || 0) + 1; const i = MOVS.findIndex(x => x.id === m.id); if (i >= 0) MOVS[i] = m; else MOVS.push(m); await DB.poner("movs", m); programarSync(); }
 
 /* ================= cálculos de caja ================= */
 function movsDe(jid) { return MOVS.filter(m => m.jornada === jid && !m.anulada); }
@@ -644,8 +644,8 @@ function cerrarCaja() {
     const c = {id: uid(), jornada: j.id, fecha: j.fecha, apertura: j.apertura, cierre: Date.now(), base: j.base, porMetodo: r,
       ventasTotal: R.ventasTotal, gastosTotal: R.gastosTotal, nCuentas: R.nCuentas, contadoEfectivo: contado, diferencia: contado - r.Efectivo.esperado,
       nequiConfirmado: neq, diferenciaNequi: neq - r.Nequi.esperado, baseManana: num(m.querySelector("#base").value), nota: m.querySelector("#nota").value.trim()};
-    CIERRES.push(c); await DB.poner("cierres", c);
-    S.baseSugerida = c.baseManana; S.jornada = null; await guardar();
+    c._rev = 1; CIERRES.push(c); await DB.poner("cierres", c);
+    S.baseSugerida = c.baseManana; S.jornada = null; await guardar(); programarSync(500);
     cerrarModal(); toast("Caja cerrada"); render(); verCierre(c);
   };
 }
@@ -708,12 +708,12 @@ function vAjustes() {
   $("#vista").innerHTML = `<div class="dos">
     <div class="tarj"><h3>Mesas</h3><div id="lm">${S.mesas.map((x, i) => `<div class="fila" style="margin-bottom:8px"><input class="buscar" style="margin:0" data-mi="${i}" value="${esc(x)}"><button class="btn peligro" style="flex:none" data-del="${i}">Quitar</button></div>`).join("")}</div>
       <button class="btn sec bloque" id="addm" style="margin-top:6px">+ Agregar mesa</button></div>
-    <div class="tarj"><h3>Copias de seguridad</h3><p class="mini" style="margin-top:0">Los datos se guardan solo en este iPad. Haz una copia cada semana y guárdala en Archivos, iCloud o envíatela por WhatsApp o correo.</p>
+    <div style="display:grid;gap:16px;align-content:start"><div class="tarj" id="tsync"></div><div class="tarj"><h3>Copias de seguridad</h3><p class="mini" style="margin-top:0">Los datos se guardan en este iPad${S.sync?.codigo ? " y se copian a tu hoja de Google" : ""}. Haz una copia cada semana y guárdala en Archivos, iCloud o envíatela por WhatsApp o correo.</p>
       <div style="display:grid;gap:10px"><button class="btn" onclick="exportarJSON()">Hacer copia de seguridad</button>
       <button class="btn sec" onclick="exportarCSV('0000-00-00','9999-99-99')">Exportar todos los movimientos (Excel)</button>
       <label class="btn sec">Restaurar una copia<input type="file" id="imp" accept=".json,application/json" style="display:none"></label></div>
       <p class="mini" id="persist" style="margin-bottom:0"></p>
-      <p class="mini">Versión ${VERSION}</p></div></div>
+      <p class="mini">Versión ${VERSION}</p></div></div></div>
     <div class="tarj" style="margin-top:16px"><h3>Productos y precios</h3><p class="mini" style="margin-top:0">Cambia precios o apaga productos que no se estén vendiendo. Los cambios solo aplican a esta app; las ventas ya registradas no cambian.</p>
       <div class="cats">${secs.map(s => `<button class="chip ${s === (vAjustes.sec || "cafe") ? "on" : ""}" data-s="${s}">${SECCIONES[s]}</button>`).join("")}</div>
       <div id="lp"></div><button class="btn sec" id="addp" style="margin-top:12px">+ Agregar producto</button></div>
@@ -747,8 +747,9 @@ function vAjustes() {
   $("#borrar").onclick = async () => {
     if (!(await confirmar("¿Borrar todos los datos?", "Se eliminan ventas, gastos, cierres y ajustes de este iPad. Esto no se puede deshacer. Haz una copia de seguridad antes.", "Borrar todo"))) return;
     if (!(await confirmar("¿Seguro?", "Última confirmación: se borrará todo.", "Sí, borrar todo"))) return;
-    await DB.vaciar(); S = estadoInicial(); MOVS = []; CIERRES = []; await guardar(); toast("Datos borrados"); ir("mesas");
+    const sync = S.sync; await DB.vaciar(); S = estadoInicial(); if (sync) S.sync = {codigo: sync.codigo}; MOVS = []; CIERRES = []; await guardar(); toast("Datos borrados"); ir("mesas");
   };
+  pintarSync();
   if (navigator.storage?.persisted) navigator.storage.persisted().then(p => { const el = $("#persist"); if (el) el.textContent = p ? "Almacenamiento protegido: el iPad no borrará estos datos por falta de espacio." : "Consejo: instala la app en la pantalla de inicio para que los datos queden protegidos."; });
 }
 
@@ -761,7 +762,7 @@ async function entregarArchivo(nombre, contenido, tipo) {
   setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
 }
 function exportarJSON() {
-  const datos = {app: "caja-andino", version: VERSION, exportado: new Date().toISOString(), estado: S, movimientos: MOVS, cierres: CIERRES};
+  const datos = {app: "caja-andino", version: VERSION, exportado: new Date().toISOString(), estado: {...S, sync: undefined}, movimientos: MOVS, cierres: CIERRES};
   entregarArchivo(`Caja-Andino-respaldo-${hoy()}.json`, JSON.stringify(datos), "application/json");
   S.ultimoRespaldo = Date.now(); guardar();
 }
@@ -783,11 +784,142 @@ async function importarJSON(f) {
     const d = JSON.parse(await f.text());
     if (d.app !== "caja-andino" || !d.estado) return toast("Ese archivo no es una copia de la Caja Andino");
     if (!(await confirmar("¿Restaurar esta copia?", `Copia del ${new Date(d.exportado).toLocaleString("es-CO")}, con ${d.movimientos.length} movimientos. Reemplaza los datos actuales de este iPad.`, "Restaurar"))) return;
-    await DB.vaciar(); S = d.estado; MOVS = d.movimientos; CIERRES = d.cierres || [];
+    const sync = S.sync; await DB.vaciar(); S = d.estado; if (sync) S.sync = sync; MOVS = d.movimientos; CIERRES = d.cierres || [];
     await guardar(); for (const m of MOVS) await DB.poner("movs", m); for (const c of CIERRES) await DB.poner("cierres", c);
     toast("Copia restaurada"); ir("mesas");
   } catch (e) { toast("No se pudo leer el archivo"); }
 }
+
+
+/* ================= conexión con Google Sheets ================= */
+// La app sigue funcionando sin internet. Cada venta, gasto y cierre queda pendiente
+// hasta que la hoja de Google confirma que lo recibió; entonces se marca como enviado.
+const ENC_SYNC = {
+  "Movimientos": ["Fecha", "Hora", "Tipo", "Mesa o concepto", "Detalle", "Categoría", "Efectivo", "Nequi", "Tarjeta", "Total", "Estado", "ID"],
+  "Productos vendidos": ["Fecha", "Hora", "Mesa", "Producto", "Grupo", "Cantidad", "Precio", "Subtotal", "Estado", "ID"],
+  "Cierres": ["Fecha", "Apertura", "Cierre", "Base", "Ventas", "Cuentas", "Gastos", "Efectivo esperado", "Efectivo contado", "Diferencia efectivo", "Nequi esperado", "Nequi confirmado", "Tarjeta", "Base para mañana", "Nota", "ID"],
+  "Ahora": ["Dato", "Valor"],
+};
+const SYNC = {enviando: false, timer: null, ahora: "", ahoraTs: 0};
+const revDe = x => x._rev || 1;
+const pendienteSync = x => x._sinc !== revDe(x);
+const hhmm = ts => { const d = new Date(ts), z = n => String(n).padStart(2, "0"); return `${z(d.getHours())}:${z(d.getMinutes())}`; };
+function hojaMov(m) {
+  const est = m.anulada ? "Anulada" : "OK", c = {Efectivo: 0, Nequi: 0, Tarjeta: 0};
+  let tipo, quien, det = "", cat = "", tot = 0;
+  if (m.tipo === "venta") {
+    tipo = "Venta"; quien = m.mesa; m.pagos.forEach(p => c[p.metodo] = (c[p.metodo] || 0) + p.monto); tot = m.total;
+    det = m.items.map(i => `${i.cant}x ${i.nombre}`).join(", ") + (m.descuento ? ` (descuento ${fmt(m.descuento)})` : "");
+  } else if (m.tipo === "gasto") { tipo = "Gasto"; quien = m.concepto; cat = m.categoria || ""; det = m.nota || ""; c[m.metodo] = -m.monto; tot = -m.monto; }
+  else if (m.tipo === "ingreso") { tipo = "Ingreso"; quien = m.concepto; c[m.metodo] = m.monto; tot = m.monto; }
+  else { tipo = "Traslado"; quien = `${m.desde} → ${m.hacia}`; det = m.nota || ""; c[m.desde] = -m.monto; c[m.hacia] = m.monto; tot = 0; }
+  return [m.fecha, hhmm(m.ts), tipo, quien, det, cat, c.Efectivo || 0, c.Nequi || 0, c.Tarjeta || 0, tot, est, m.id];
+}
+function hojaProductos(m) {
+  if (m.tipo !== "venta") return [];
+  return m.items.map((i, k) => [m.fecha, hhmm(m.ts), m.mesa, i.nombre, i.grupo || "", i.cant, i.precio || 0, (i.precio || 0) * i.cant, m.anulada ? "Anulada" : "OK", `${m.id}-${k + 1}`]);
+}
+function hojaCierre(c) {
+  const r = c.porMetodo || {}, e = r.Efectivo || {}, n = r.Nequi || {}, t = r.Tarjeta || {};
+  return [c.fecha, hhmm(c.apertura), hhmm(c.cierre), c.base || 0, c.ventasTotal || 0, c.nCuentas || 0, c.gastosTotal || 0, e.esperado || 0, c.contadoEfectivo || 0,
+    c.diferencia || 0, n.esperado || 0, c.nequiConfirmado || 0, t.ventas || 0, c.baseManana || 0, c.nota || "", c.id];
+}
+function hojaAhora() {
+  const j = S.jornada, f = [];
+  const abiertas = Object.keys(S.cuentas).filter(k => S.cuentas[k].items.length);
+  const enMesas = sumar(abiertas, k => sumar(S.cuentas[k].items, i => (i.precio || 0) * i.cant));
+  if (j) {
+    const R = resumenJornada(j.id, j.base), r = R.porMetodo;
+    f.push(["Caja", `Abierta desde las ${hora(j.apertura)}`], ["Día", fechaLarga(j.fecha)], ["Base inicial", fmt(j.base)],
+      ["Ventas", fmt(R.ventasTotal)], ["Cuentas cobradas", String(R.nCuentas)], ["En efectivo", fmt(r.Efectivo.ventas)], ["Por Nequi", fmt(r.Nequi.ventas)],
+      ["Con tarjeta", fmt(r.Tarjeta.ventas)], ["Gastos", fmt(R.gastosTotal)], ["Efectivo que debe haber en caja", fmt(r.Efectivo.esperado)]);
+  } else {
+    const u = CIERRES.slice().sort((a, b) => b.cierre - a.cierre)[0];
+    f.push(["Caja", "Cerrada"]);
+    if (u) f.push(["Último cierre", `${fechaLarga(u.fecha)}, a las ${hora(u.cierre)}`], ["Ventas de ese día", fmt(u.ventasTotal)], ["Base que quedó", fmt(u.baseManana)]);
+  }
+  f.push(["Mesas abiertas", abiertas.length ? `${abiertas.length} (${abiertas.join(", ")}) · ${fmt(enMesas)} por cobrar` : "Ninguna"]);
+  f.push(["Actualizado", new Date().toLocaleString("es-CO", {day: "numeric", month: "short", hour: "numeric", minute: "2-digit"})]);
+  return f;
+}
+function programarSync(ms = 1500) {
+  if (!S?.sync?.codigo) return;
+  const cuando = Date.now() + ms;
+  if (SYNC.timer && SYNC.cuando <= cuando) return;   // ya hay un envío programado antes
+  clearTimeout(SYNC.timer); SYNC.cuando = cuando;
+  SYNC.timer = setTimeout(() => { SYNC.timer = null; sincronizar(); }, ms);
+}
+async function sincronizar(manual = false) {
+  const url = S?.sync?.codigo; if (!url || SYNC.enviando) return;
+  if (!navigator.onLine && !manual) { pintarSync(); return; }
+  SYNC.enviando = true; pintarSync();
+  try {
+    for (let vuelta = 0; vuelta < 30; vuelta++) {
+      const movs = MOVS.filter(pendienteSync).sort((a, b) => a.ts - b.ts).slice(0, 100);
+      const cier = CIERRES.filter(pendienteSync).slice(0, 40);
+      const ahora = hojaAhora(), clave = JSON.stringify(ahora.slice(0, -1));
+      const mandarAhora = clave !== SYNC.ahora || Date.now() - SYNC.ahoraTs > 10 * 60000;
+      if (!movs.length && !cier.length && !mandarAhora) break;
+      const cuerpo = {app: "caja-andino", version: VERSION, encabezados: ENC_SYNC, upsert: {}, reemplazar: {}};
+      if (movs.length) { cuerpo.upsert["Movimientos"] = movs.map(hojaMov); const pv = movs.flatMap(hojaProductos); if (pv.length) cuerpo.upsert["Productos vendidos"] = pv; }
+      if (cier.length) cuerpo.upsert["Cierres"] = cier.map(hojaCierre);
+      if (mandarAhora) cuerpo.reemplazar["Ahora"] = ahora;
+      const enviadas = new Map([...movs, ...cier].map(x => [x.id, revDe(x)]));
+      let r;
+      try { r = await fetch(url, {method: "POST", body: JSON.stringify(cuerpo), headers: {"Content-Type": "text/plain;charset=utf-8"}, redirect: "follow"}); }
+      catch (e) { throw new Error(navigator.onLine ? "No se pudo llegar a la hoja de Google. Se reintentará solo." : "Sin internet. Se enviará apenas vuelva la conexión."); }
+      let j; try { j = await r.json(); } catch (e) { throw new Error("La hoja no respondió como se esperaba. Revisa el código de conexión."); }
+      if (!j.ok) throw new Error(j.error || "La hoja respondió con un error.");
+      for (const m of movs) { m._sinc = enviadas.get(m.id); await DB.poner("movs", m); }
+      for (const c of cier) { c._sinc = enviadas.get(c.id); await DB.poner("cierres", c); }
+      if (mandarAhora) { SYNC.ahora = clave; SYNC.ahoraTs = Date.now(); }
+      S.sync.ultima = Date.now(); S.sync.error = "";
+    }
+  } catch (e) { S.sync.error = e.message; }
+  finally { SYNC.enviando = false; await DB.guardarKV("estado", S); pintarSync(); if (!S.sync?.error && (MOVS.some(pendienteSync) || CIERRES.some(pendienteSync))) programarSync(1500); }
+}
+function pintarSync() {
+  const t = $("#tsync"); if (!t) return;
+  const sc = S.sync || {}, pend = MOVS.filter(pendienteSync).length + CIERRES.filter(pendienteSync).length;
+  if (!sc.codigo) {
+    t.innerHTML = `<h3>Conexión con Google Sheets</h3><p class="mini" style="margin-top:0">Conecta la caja a tu hoja de Google para ver las ventas del día desde el celular o el computador. La caja sigue funcionando sin internet y envía todo cuando hay conexión.</p>
+      <div class="campo"><label>Código de conexión</label><input id="csync" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Pega aquí el código"></div>
+      <button class="btn" id="bsync">Conectar</button>`;
+    $("#bsync").onclick = conectarSync; return;
+  }
+  let estado, color;
+  if (SYNC.enviando) { estado = "Enviando…"; color = "var(--oro, #D9AE6C)"; }
+  else if (sc.error) { estado = sc.error; color = "var(--rojo)"; }
+  else if (!navigator.onLine) { estado = "Sin internet. Lo pendiente se enviará apenas vuelva la conexión."; color = "var(--gris)"; }
+  else { estado = sc.ultima ? `Al día · última sincronización a las ${hora(sc.ultima)}` : "Conectada. Esperando la primera sincronización."; color = "var(--verde)"; }
+  t.innerHTML = `<h3>Conexión con Google Sheets</h3>
+    <p style="margin:0 0 6px;display:flex;gap:8px;align-items:flex-start"><span style="width:10px;height:10px;border-radius:50%;background:${color};flex:none;margin-top:6px"></span><span>${esc(estado)}</span></p>
+    <p class="mini" style="margin-top:0">${pend ? `${pl(pend, "registro pendiente", "registros pendientes")} por enviar.` : "No hay nada pendiente por enviar."}</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><button class="btn" id="ssync">Sincronizar ahora</button><button class="btn sec" id="dsync">Desconectar</button></div>`;
+  $("#ssync").onclick = () => { S.sync.error = ""; sincronizar(true); };
+  $("#dsync").onclick = async () => {
+    if (!(await confirmar("¿Desconectar la hoja?", "La caja dejará de enviar datos a Google. Lo que ya se envió sigue en la hoja y nada se borra del iPad.", "Desconectar"))) return;
+    S.sync = {}; await DB.guardarKV("estado", S); pintarSync(); toast("Hoja desconectada");
+  };
+}
+async function conectarSync() {
+  const v = $("#csync").value.trim();
+  let u; try { u = new URL(v); } catch (e) { return toast("Ese código no es válido"); }
+  if (!/^script\.google(usercontent)?\.com$/.test(u.hostname) || !u.searchParams.get("k")) return toast("Ese código no es válido");
+  const b = $("#bsync"); b.disabled = true; b.textContent = "Probando…";
+  try {
+    const r = await fetch(v, {redirect: "follow"}); const j = await r.json();
+    if (!j.ok) { b.disabled = false; b.textContent = "Conectar"; return toast(j.error || "La hoja no aceptó el código"); }
+  } catch (e) {
+    if (navigator.onLine) { b.disabled = false; b.textContent = "Conectar"; return toast("No se pudo probar la conexión. Revisa el código."); }
+  }
+  S.sync = {codigo: v, desde: Date.now()}; await DB.guardarKV("estado", S);
+  toast("Hoja conectada"); pintarSync(); sincronizar(true);
+}
+window.addEventListener("online", () => { pintarSync(); sincronizar(); });
+window.addEventListener("offline", pintarSync);
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") sincronizar(); });
+setInterval(() => sincronizar(), 60000);
 
 /* ================= arranque ================= */
 (async function () {
@@ -811,6 +943,7 @@ async function importarJSON(f) {
   if (navigator.storage?.persist) navigator.storage.persist().catch(() => {});
   render();
   if (!S.jornada) abrirCaja();
+  sincronizar();
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) navigator.serviceWorker.register("sw.js").catch(() => {});
 })();
 </script>
